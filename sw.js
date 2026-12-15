@@ -1,16 +1,16 @@
-const CACHE_NAME = "xingxing-pretty-v23";
+const CACHE_NAME = "xingxing-pretty-v24";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=23",
-  "./manifest.json?v=23",
-  "./assets/stickers-data.js?v=23",
-  "./src/courses-data.js?v=23",
-  "./src/photo-vault.js?v=23",
-  "./src/app.js?v=23",
-  "./assets/icon-180.png?v=23",
-  "./assets/icon-192.png?v=23",
-  "./assets/icon-512.png?v=23",
+  "./styles.css?v=24",
+  "./manifest.json?v=24",
+  "./assets/stickers-data.js?v=24",
+  "./src/courses-data.js?v=24",
+  "./src/photo-vault.js?v=24",
+  "./src/app.js?v=24",
+  "./assets/icon-180.png?v=24",
+  "./assets/icon-192.png?v=24",
+  "./assets/icon-512.png?v=24",
   "./assets/style_lab/home_cozy_boudoir_stage.webp",
   "./assets/nav_heads/nav_home.webp",
   "./assets/nav_heads/nav_work.webp",
@@ -54,7 +54,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // 对图片与静态素材忽略 ?v= 版本参数命中缓存，彻底避免 ?v=12 与 ?v=23 重复下载或漏图
+  // 对图片与静态素材忽略 ?v= 版本参数命中缓存，彻底避免 ?v=12 与 ?v=24 重复下载或漏图
   const isImage = /\.(webp|png|jpg|jpeg|svg)$/i.test(url.pathname);
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {

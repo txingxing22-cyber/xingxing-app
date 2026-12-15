@@ -10,7 +10,7 @@
   const LARGE_DOGS = new Set(["dog_01", "dog_06", "dog_10", "dog_12", "dog_16", "dog_19", "dog_29"]);
   const MEDIUM_DOGS = new Set(["dog_02", "dog_05", "dog_08", "dog_09", "dog_11", "dog_15", "dog_24", "dog_25", "dog_27", "dog_28"]);
 
-  const ASSET_VER = "v=23";
+  const ASSET_VER = "v=24";
   function verUrl(p) {
     if (!p) return "assets/icon-192.png";
     return p.includes("?") ? p : `${p}?${ASSET_VER}`;
@@ -1299,8 +1299,11 @@
 
           <div class="money-mini-pill" style="cursor:pointer;" data-go-money="1">
             <div style="display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:4px;">
-              <span><strong>固定工资条</strong>（每月固定）</span>
-              <span style="color:var(--primary-deep);font-weight:600;">${fmtMoney(ms.monthSalary)} <span style="color:var(--text-muted);font-weight:400;">· 扣还债花销余 ${fmtMoney(roundMoney(ms.monthSalary - ms.monthRepay - ms.monthExpense))} · 今日花 ${fmtMoney(ms.todayExpense)}</span></span>
+              <span><strong>固定工资条</strong>（月薪 ${fmtMoney(ms.monthSalary)}）</span>
+              <span style="color:${ms.salaryRemain >= 0 ? "var(--primary-deep)" : "var(--danger)"};font-weight:700;">
+                还剩 ${fmtMoney(ms.salaryRemain)}
+                <span style="color:var(--text-muted);font-weight:400;"> · 已用 ${fmtMoney(ms.salaryUsed)}（今日花 ${fmtMoney(ms.todayExpense)}）</span>
+              </span>
             </div>
             ${renderPuppyProgressBar(ms.salaryPct, { tone: "salary", compact: true })}
           </div>
@@ -3845,7 +3848,9 @@
 
     const investPct = Math.min(100, +(totalInvestAll / investGoal * 100).toFixed(1));
     const earnPct = Math.min(100, +(monthEarn / earnGoal * 100).toFixed(1));
-    const salaryPct = 100;
+    const salaryUsed = roundMoney(monthRepay + monthExpense + monthInvest);
+    const salaryRemain = roundMoney(monthSalary - salaryUsed);
+    const salaryPct = monthSalary > 0 ? Math.max(0, Math.min(100, +(salaryRemain / monthSalary * 100).toFixed(1))) : 0;
 
     const breakEvenPct = totalInvestAll > 0 ? Math.min(100, +(totalEarnAll / totalInvestAll * 100).toFixed(1)) : (totalEarnAll > 0 ? 100 : 0);
     const netShopProfit = roundMoney(totalEarnAll - totalInvestAll);
@@ -3878,6 +3883,8 @@
       monthSalary,
       totalSalaryAll,
       salaryGoal,
+      salaryUsed,
+      salaryRemain,
       salaryPct,
       todayExpense,
       monthExpense,
@@ -4211,8 +4218,8 @@
       <section class="card">
         <div class="card-header" style="margin-bottom:8px;">
           <div>
-            <h2 class="card-title"><i class="sparkle">✦</i>第四根条 · 固定工资底盘条<i class="sparkle">✦</i></h2>
-            <p class="card-desc">每月固定工资已自动按 ${fmtMoney(ms.salaryGoal)} 计入底盘，无需每月手填；有额外奖金或补贴时可在下方加记。</p>
+            <h2 class="card-title"><i class="sparkle">✦</i>第四根条 · 固定工资余量条<i class="sparkle">✦</i></h2>
+            <p class="card-desc">每月月初自动满格 ${fmtMoney(ms.salaryGoal)}；你每还一笔账、花一笔日常开销或投一笔本钱，这根工资条就会实时往下扣减，一眼看清手里工资还剩多少。</p>
           </div>
           <button type="button" class="btn btn-sm btn-ghost" id="btnEditSalaryGoal">改固定月薪</button>
         </div>
@@ -4221,16 +4228,16 @@
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
               <div>
-                <span class="badge badge-pink">第四根条 · 固定工资</span>
-                <span class="serif-num" style="font-size:24px;font-weight:700;color:var(--primary-deep);margin-left:8px;">每月固定 ${fmtMoney(ms.salaryGoal)}${ms.monthSalary > ms.salaryGoal ? `（含补贴共 ${fmtMoney(ms.monthSalary)}）` : ""}</span>
+                <span class="badge badge-pink">第四根条 · 固定工资余量</span>
+                <span class="serif-num" style="font-size:24px;font-weight:700;color:${ms.salaryRemain >= 0 ? "var(--primary-deep)" : "var(--danger)"};margin-left:8px;">本月还剩 ${fmtMoney(ms.salaryRemain)}</span>
               </div>
-              <span style="font-size:12px;color:var(--text-muted);">已自动计入本月总进账</span>
+              <span style="font-size:12px;color:var(--text-muted);">固定月薪 ${fmtMoney(ms.salaryGoal)}${ms.monthSalary > ms.salaryGoal ? `（含补贴共 ${fmtMoney(ms.monthSalary)}）` : ""} · 本月已用 ${fmtMoney(ms.salaryUsed)}</span>
             </div>
             <div style="margin-top:4px;">
               ${renderPuppyProgressBar(ms.salaryPct, { tone: "salary" })}
             </div>
             <div style="font-size:11.8px;color:var(--text-muted);margin-top:5px;">
-              工资覆盖本月「已还债＋日常花销」后剩余：<strong>${fmtMoney(roundMoney(ms.monthSalary - ms.monthRepay - ms.monthExpense))}</strong>
+              已用明细：本月还账 <strong>${fmtMoney(ms.monthRepay)}</strong> ＋ 日常花销 <strong>${fmtMoney(ms.monthExpense)}</strong> ＋ 投本钱 <strong>${fmtMoney(ms.monthInvest)}</strong>（下个月 1 号自动回满 ${fmtMoney(ms.salaryGoal)}）
             </div>
           </div>
 
@@ -4767,7 +4774,7 @@
   if ("caches" in window && location.protocol.startsWith("http")) {
     setTimeout(async () => {
       try {
-        const cache = await caches.open("xingxing-pretty-v23");
+        const cache = await caches.open("xingxing-pretty-v24");
         const priorityDogs = [
           "assets/stickers_couture/companions/COMP-03.webp",
           "assets/stickers_couture/companions/COMP-07.webp",
