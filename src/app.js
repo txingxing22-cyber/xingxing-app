@@ -10,7 +10,7 @@
   const LARGE_DOGS = new Set(["dog_01", "dog_06", "dog_10", "dog_12", "dog_16", "dog_19", "dog_29"]);
   const MEDIUM_DOGS = new Set(["dog_02", "dog_05", "dog_08", "dog_09", "dog_11", "dog_15", "dog_24", "dog_25", "dog_27", "dog_28"]);
 
-  const ASSET_VER = "v=21";
+  const ASSET_VER = "v=22";
   function verUrl(p) {
     if (!p) return "assets/icon-192.png";
     return p.includes("?") ? p : `${p}?${ASSET_VER}`;
@@ -175,7 +175,8 @@
         debtSeeded: true,
         investBudgetGoal: 10000,
         monthlyEarnGoal: 5000,
-        monthlySalaryGoal: 8000,
+        monthlySalaryGoal: 6000,
+        salaryGoalSet6k: true,
         debtPlatforms: [
           { id: "pf_meituan", name: "美团", initialAmount: 0, remainingAmount: 0, monthlyPlan: 0, dueDay: null },
           { id: "pf_huabei",  name: "花呗", initialAmount: 0, remainingAmount: 0, monthlyPlan: 0, dueDay: null },
@@ -302,6 +303,12 @@
         merged.money.debtSeeded = true;
       }
       if (!Array.isArray(merged.money.records)) merged.money.records = [];
+      if (!merged.money.salaryGoalSet6k) {
+        if (!parsed.money || !parsed.money.monthlySalaryGoal || parsed.money.monthlySalaryGoal === 8000) {
+          merged.money.monthlySalaryGoal = 6000;
+        }
+        merged.money.salaryGoalSet6k = true;
+      }
 
       if (!["series", "companions", "big"].includes(puppySubTab)) puppySubTab = "series";
       // 过滤已退役或改归独立陪伴名录的旧单犬大贴纸ID，保证剧场大贴纸计数准确
@@ -3773,7 +3780,7 @@
 
     const investGoal = Math.max(100, roundMoney(m.investBudgetGoal || 10000));
     const earnGoal = Math.max(100, roundMoney(m.monthlyEarnGoal || 5000));
-    const salaryGoal = Math.max(100, roundMoney(m.monthlySalaryGoal || 8000));
+    const salaryGoal = Math.max(100, roundMoney(m.monthlySalaryGoal || 6000));
 
     const investPct = Math.min(100, +(totalInvestAll / investGoal * 100).toFixed(1));
     const earnPct = Math.min(100, +(monthEarn / earnGoal * 100).toFixed(1));
@@ -4173,9 +4180,10 @@
               `).join("")}
             </div>
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <input type="number" step="0.01" min="0" id="inpSalaryAmt" class="input" style="width:130px;padding:6px 10px;" placeholder="到账金额 (元)" />
-              <input type="text" id="inpSalaryNote" class="input" style="flex:1;min-width:150px;padding:6px 10px;" placeholder="备注（选填，如：12月工资）" />
+              <input type="number" step="0.01" min="0" id="inpSalaryAmt" class="input" style="width:130px;padding:6px 10px;" placeholder="到账金额 (如6000)" />
+              <input type="text" id="inpSalaryNote" class="input" style="flex:1;min-width:140px;padding:6px 10px;" placeholder="备注（选填）" />
               <button type="button" class="btn btn-sm btn-soft" id="btnAddSalary">＋记工资到账</button>
+              ${ms.monthSalary < ms.salaryGoal ? `<button type="button" class="btn btn-sm btn-primary" id="btnQuickSalaryGoal">✦ 一键记 ${ms.salaryGoal} 到账</button>` : ""}
             </div>
           </div>
         </div>
@@ -4296,6 +4304,24 @@
       pushSimpleMoneyRecord("earn", selectedEarnCat, "inpEarnAmt", "inpEarnNote", `赚钱进账「${selectedEarnCat}」`);
     document.getElementById("btnAddSalary").onclick = () =>
       pushSimpleMoneyRecord("salary", selectedSalaryCat, "inpSalaryAmt", "inpSalaryNote", `「${selectedSalaryCat}」`);
+    const btnQuickSal = document.getElementById("btnQuickSalaryGoal");
+    if (btnQuickSal) {
+      btnQuickSal.onclick = () => {
+        const goalAmt = Math.max(100, roundMoney(state.money.monthlySalaryGoal || 6000));
+        state.money.records.push({
+          id: "mr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          date: todayStr(),
+          time: nowTimeStr(),
+          type: "salary",
+          category: "固定工资",
+          amount: goalAmt,
+          note: `${todayStr().slice(0, 7)} 工资到账`
+        });
+        saveState();
+        showToast(`已记下本月工资 ¥${goalAmt} 到账，小狗已推满工资条！`);
+        renderAll();
+      };
+    }
 
     bindDebtLongBarEvents(container);
     document.getElementById("btnEditShopGoals").onclick = openEditShopGoalsModal;
@@ -4479,7 +4505,7 @@
       <h3 style="font-family:var(--title-font);margin:0 0 8px;font-size:18px;">✦ 调整每月工资刻度</h3>
       <div>
         <label style="font-size:12px;color:var(--text-muted);">预期月薪刻度 (元)</label>
-        <input type="number" min="100" step="100" id="inpGoalSal" class="input" style="width:100%;margin-top:3px;" value="${state.money.monthlySalaryGoal || 8000}" />
+        <input type="number" min="100" step="100" id="inpGoalSal" class="input" style="width:100%;margin-top:3px;" value="${state.money.monthlySalaryGoal || 6000}" />
       </div>
       <div style="display:flex;gap:8px;margin-top:14px;">
         <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveSalGoal">保存刻度</button>
@@ -4487,7 +4513,7 @@
       </div>
     `);
     document.getElementById("btnSaveSalGoal").onclick = () => {
-      state.money.monthlySalaryGoal = Math.max(100, roundMoney(document.getElementById("inpGoalSal").value || 8000));
+      state.money.monthlySalaryGoal = Math.max(100, roundMoney(document.getElementById("inpGoalSal").value || 6000));
       saveState();
       closeModal();
       showToast("已更新每月工资刻度");
@@ -4704,7 +4730,7 @@
   if ("caches" in window && location.protocol.startsWith("http")) {
     setTimeout(async () => {
       try {
-        const cache = await caches.open("xingxing-pretty-v21");
+        const cache = await caches.open("xingxing-pretty-v22");
         const priorityDogs = [
           "assets/stickers_couture/companions/COMP-03.webp",
           "assets/stickers_couture/companions/COMP-07.webp",
