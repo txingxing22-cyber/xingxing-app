@@ -10,7 +10,7 @@
   const LARGE_DOGS = new Set(["dog_01", "dog_06", "dog_10", "dog_12", "dog_16", "dog_19", "dog_29"]);
   const MEDIUM_DOGS = new Set(["dog_02", "dog_05", "dog_08", "dog_09", "dog_11", "dog_15", "dog_24", "dog_25", "dog_27", "dog_28"]);
 
-  const ASSET_VER = "v=22";
+  const ASSET_VER = "v=23";
   function verUrl(p) {
     if (!p) return "assets/icon-192.png";
     return p.includes("?") ? p : `${p}?${ASSET_VER}`;
@@ -1187,57 +1187,57 @@
         </div>
       </section>
 
-      <!-- 美容觉无压力睡眠记录 + 下方双待机私密入口（干净饮食 & 我的小金库，主页零账目数字与进度条外露） -->
-      <section class="card">
-        <div class="card-header">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <img src="assets/stickers_couture/small/CS-08.webp?v=21" alt="眼罩" style="width:42px;height:42px;object-fit:contain;" />
-            <div>
-              <h2 class="card-title">美容觉睡眠舱</h2>
-              <p class="card-desc">
-                ${state.sleepMode === "record"
-                  ? "第一阶段无压力摸底期：如实记入睡与醒来，零责备。"
-                  : `第二阶段目标期：争取 ${state.sleepTarget} 前熄灯养发！`
-                }
-              </p>
-            </div>
-          </div>
-          <button type="button" class="btn btn-sm btn-ghost" id="btnToggleSleepMode">
-            ${state.sleepMode === "record" ? "设目标" : "只记录"}
-          </button>
-        </div>
-
-        ${state.sleepMode === "target" ? `
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px;">
-            <span>目标熄灯：</span>
-            <input type="time" id="inpSleepTarget" class="input" style="padding:4px 8px;" value="${state.sleepTarget}" />
-          </div>
-        ` : ""}
-
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-primary" style="flex:1;" id="btnBedNow">
-            躺好准备睡 ${state.pendingBedTime ? `(${state.pendingBedTime.time})` : ""}
-          </button>
-          <button type="button" class="btn btn-soft" id="btnWakeNow" ${!state.pendingBedTime ? "disabled" : ""}>
-            我醒了
-          </button>
-        </div>
-
-        ${state.sleepLogs.length > 0 ? `
-          <div style="margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);font-size:12px;color:var(--text-muted);">
-            ${state.sleepLogs.slice(-3).reverse().map((s) =>
-              `<div style="padding:2px 0;">${s.date}：${s.bed} → ${s.wake}（<strong>${s.hours}h</strong>）</div>`
-            ).join("")}
-          </div>
-        ` : ""}
-      </section>
-
+      <!-- 双栏生活副卡：左美容觉无压力睡眠记录 × 右吃饭冷启动舱 -->
       <div class="home-duo-grid">
+        <section class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="assets/stickers_couture/small/CS-08.webp?v=23" alt="眼罩" style="width:42px;height:42px;object-fit:contain;" />
+              <div>
+                <h2 class="card-title">美容觉睡眠舱</h2>
+                <p class="card-desc">
+                  ${state.sleepMode === "record"
+                    ? "第一阶段无压力摸底期：如实记入睡与醒来，零责备。"
+                    : `第二阶段目标期：争取 ${state.sleepTarget} 前熄灯养发！`
+                  }
+                </p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnToggleSleepMode">
+              ${state.sleepMode === "record" ? "设目标" : "只记录"}
+            </button>
+          </div>
+
+          ${state.sleepMode === "target" ? `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px;">
+              <span>目标熄灯：</span>
+              <input type="time" id="inpSleepTarget" class="input" style="padding:4px 8px;" value="${state.sleepTarget}" />
+            </div>
+          ` : ""}
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-primary" style="flex:1;" id="btnBedNow">
+              躺好准备睡 ${state.pendingBedTime ? `(${state.pendingBedTime.time})` : ""}
+            </button>
+            <button type="button" class="btn btn-soft" id="btnWakeNow" ${!state.pendingBedTime ? "disabled" : ""}>
+              我醒了
+            </button>
+          </div>
+
+          ${state.sleepLogs.length > 0 ? `
+            <div style="margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);font-size:12px;color:var(--text-muted);">
+              ${state.sleepLogs.slice(-3).reverse().map((s) =>
+                `<div style="padding:2px 0;">${s.date}：${s.bed} → ${s.wake}（<strong>${s.hours}h</strong>）</div>`
+              ).join("")}
+            </div>
+          ` : ""}
+        </section>
+
         <section class="card card-dormant" style="cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;" id="btnEnterFoodCapsule">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
               <span class="badge ${state.food.active ? "badge-mint" : "badge-muted"}">${state.food.active ? "运行中" : "冷启动待机"}</span>
-              <img src="assets/stickers_couture/companions/COMP-10.webp?v=21" alt="饮食小狗" style="width:52px;height:52px;object-fit:contain;" />
+              <img src="assets/stickers_couture/companions/COMP-10.webp?v=23" alt="饮食小狗" style="width:52px;height:52px;object-fit:contain;" />
             </div>
             <h2 class="card-title">干净饮食 & 食材单</h2>
             <p class="card-desc" style="margin-top:5px;">
@@ -1247,26 +1247,65 @@
             </p>
           </div>
           <div style="margin-top:12px;">
-            <span class="btn btn-sm btn-soft" style="width:100%;">查看 →</span>
-          </div>
-        </section>
-
-        <section class="card card-dormant" style="cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;" id="cardHomeMoney">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <span class="badge badge-muted">私密待机 · 纯记录</span>
-              <img src="${verUrl("assets/stickers_couture/small/CS-36.webp")}" alt="我的小金库" style="width:48px;height:48px;object-fit:contain;" />
-            </div>
-            <h2 class="card-title">我的小金库</h2>
-            <p class="card-desc" style="margin-top:5px;">
-              平时安静收起，在主页绝不展示任何账目明细；点此进入独立页面查看或随手记一笔
-            </p>
-          </div>
-          <div style="margin-top:12px;">
-            <span class="btn btn-sm btn-soft" style="width:100%;">查看 →</span>
+            <span class="btn btn-sm btn-soft" style="width:100%;">${state.food.active ? "进入饮食账本 →" : "查看 / 唤醒饮食舱 →"}</span>
           </div>
         </section>
       </div>
+
+      <!-- 主页独立金钱与店铺成本账本舱（恢复上一版主页四根横向长进度条 · 每月工资固定 6000 元） -->
+      <section class="card money-home-card" id="cardHomeMoney">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="${verUrl("assets/stickers_couture/small/CS-36.webp")}" alt="金钱账本" style="width:46px;height:46px;object-fit:contain;flex-shrink:0;" />
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <h2 class="card-title">金钱与店铺本钱账本舱</h2>
+                <span class="badge badge-muted">纯记录 · 不绑贴纸</span>
+              </div>
+              <p class="card-desc" style="margin-top:2px;">
+                点下方「还账进度条」直接展开美团 · 花呗 · 放心借 · 抖音月付四根长条；点右上角进完整账本舱记日常花销
+              </p>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-ghost" id="btnHomeToggleMoneyMask" title="一键隐藏或显示具体金额">
+              ${state.money.hideAmounts ? "👁 显示金额" : "🙈 隐藏金额"}
+            </button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnEnterMoneyCapsule">进入记账舱 →</button>
+          </div>
+        </div>
+
+        <div class="money-home-longbars">
+          ${renderDebtLongBarAccordionHtml(ms)}
+
+          <div class="money-mini-pill" style="cursor:pointer;" data-go-money="1">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:4px;">
+              <span><strong>店铺成本投资条</strong>（投入的本钱）</span>
+              <span style="color:#9e6d2b;font-weight:600;">
+                累计已投 ${fmtMoney(ms.totalInvestAll)}
+                <span style="color:var(--text-muted);font-weight:400;"> · ${ms.totalInvestAll > 0 ? (ms.netShopProfit >= 0 ? `✦ 已回本纯赚 +${fmtMoney(ms.netShopProfit)}` : `已回本 ${ms.breakEvenPct}%`) : `预算刻度 ${fmtMoney(ms.investGoal)}`}</span>
+              </span>
+            </div>
+            ${renderPuppyProgressBar(ms.investPct, { tone: "invest", compact: true })}
+          </div>
+
+          <div class="money-mini-pill" style="cursor:pointer;" data-go-money="1">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:4px;">
+              <span><strong>自己赚钱条</strong>（本月进账）</span>
+              <span style="color:#3b866a;font-weight:600;">${fmtMoney(ms.monthEarn)} <span style="color:var(--text-muted);font-weight:400;">/ 目标 ${fmtMoney(ms.earnGoal)} · 累计 ${fmtMoney(ms.totalEarnAll)}</span></span>
+            </div>
+            ${renderPuppyProgressBar(ms.earnPct, { tone: "earn", compact: true })}
+          </div>
+
+          <div class="money-mini-pill" style="cursor:pointer;" data-go-money="1">
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:4px;">
+              <span><strong>固定工资条</strong>（每月固定）</span>
+              <span style="color:var(--primary-deep);font-weight:600;">${fmtMoney(ms.monthSalary)} <span style="color:var(--text-muted);font-weight:400;">· 扣还债花销余 ${fmtMoney(roundMoney(ms.monthSalary - ms.monthRepay - ms.monthExpense))} · 今日花 ${fmtMoney(ms.todayExpense)}</span></span>
+            </div>
+            ${renderPuppyProgressBar(ms.salaryPct, { tone: "salary", compact: true })}
+          </div>
+        </div>
+      </section>
     `;
 
     const toggleDrawer = () => {
@@ -1369,10 +1408,26 @@
     };
 
     document.getElementById("btnEnterFoodCapsule").onclick = () => switchTab("food");
-    const homeMoneyCard = document.getElementById("cardHomeMoney");
-    if (homeMoneyCard) {
-      homeMoneyCard.onclick = () => switchTab("money");
+    const btnMask = document.getElementById("btnHomeToggleMoneyMask");
+    if (btnMask) {
+      btnMask.onclick = (e) => {
+        e.stopPropagation();
+        state.money.hideAmounts = !state.money.hideAmounts;
+        saveState();
+        renderAll();
+      };
     }
+    const btnMoney = document.getElementById("btnEnterMoneyCapsule");
+    if (btnMoney) {
+      btnMoney.onclick = (e) => {
+        e.stopPropagation();
+        switchTab("money");
+      };
+    }
+    container.querySelectorAll("[data-go-money]").forEach((el) => {
+      el.onclick = () => switchTab("money");
+    });
+    bindDebtLongBarEvents(container);
     bindHorizontalScrollArrows(container);
   }
 
@@ -3766,8 +3821,11 @@
         totalEarnAll = roundMoney(totalEarnAll + amt);
         if (isMonth) monthEarn = roundMoney(monthEarn + amt);
       } else if (r.type === "salary") {
-        totalSalaryAll = roundMoney(totalSalaryAll + amt);
-        if (isMonth) monthSalary = roundMoney(monthSalary + amt);
+        // 固定月薪已自动计入每月 6000 元，仅额外奖金/补贴叠加在固定月薪之上
+        if (r.category !== "固定工资") {
+          totalSalaryAll = roundMoney(totalSalaryAll + amt);
+          if (isMonth) monthSalary = roundMoney(monthSalary + amt);
+        }
       } else if (r.type === "expense") {
         if (isMonth) {
           monthExpense = roundMoney(monthExpense + amt);
@@ -3781,10 +3839,13 @@
     const investGoal = Math.max(100, roundMoney(m.investBudgetGoal || 10000));
     const earnGoal = Math.max(100, roundMoney(m.monthlyEarnGoal || 5000));
     const salaryGoal = Math.max(100, roundMoney(m.monthlySalaryGoal || 6000));
+    const extraSalaryMonth = monthSalary;
+    monthSalary = roundMoney(salaryGoal + extraSalaryMonth);
+    totalSalaryAll = roundMoney(salaryGoal + totalSalaryAll);
 
     const investPct = Math.min(100, +(totalInvestAll / investGoal * 100).toFixed(1));
     const earnPct = Math.min(100, +(monthEarn / earnGoal * 100).toFixed(1));
-    const salaryPct = Math.min(100, +(monthSalary / salaryGoal * 100).toFixed(1));
+    const salaryPct = 100;
 
     const breakEvenPct = totalInvestAll > 0 ? Math.min(100, +(totalEarnAll / totalInvestAll * 100).toFixed(1)) : (totalEarnAll > 0 ? 100 : 0);
     const netShopProfit = roundMoney(totalEarnAll - totalInvestAll);
@@ -3959,9 +4020,9 @@
     container.innerHTML = `
       <div class="room-hero-banner">
         <div>
-          <span class="hero-ribbon-tag">✦ 我的小金库 · ${ms.ym} 月度盘</span>
-          <h2 class="hero-main-title">我的小金库</h2>
-          <p class="hero-sub-copy">纯记录、不绑贴纸，主页不外露任何明细；在这里安静看清日常花销去向与四根进度条。</p>
+          <span class="hero-ribbon-tag">✦ 金钱与店铺本钱账本舱 · ${ms.ym} 月度盘</span>
+          <h2 class="hero-main-title">看清每一笔钱的去向，心里自然有底</h2>
+          <p class="hero-sub-copy">纯记录、不绑贴纸；每月固定工资 ¥6,000 已自动作为底盘计入，随时看清日常花销与四根核心进度条。</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <button type="button" class="btn btn-sm btn-ghost" id="btnBackFromMoney">← 返回主页</button>
             <button type="button" class="btn btn-sm btn-soft" id="btnMoneyToggleMask">
@@ -4150,40 +4211,34 @@
       <section class="card">
         <div class="card-header" style="margin-bottom:8px;">
           <div>
-            <h2 class="card-title"><i class="sparkle">✦</i>第四根条 · 工资底盘收入条<i class="sparkle">✦</i></h2>
-            <p class="card-desc">每月固定给你托底的工资收入，用来稳稳覆盖每月固定还债与基本生活。</p>
+            <h2 class="card-title"><i class="sparkle">✦</i>第四根条 · 固定工资底盘条<i class="sparkle">✦</i></h2>
+            <p class="card-desc">每月固定工资已自动按 ${fmtMoney(ms.salaryGoal)} 计入底盘，无需每月手填；有额外奖金或补贴时可在下方加记。</p>
           </div>
-          <button type="button" class="btn btn-sm btn-ghost" id="btnEditSalaryGoal">改月薪刻度</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnEditSalaryGoal">改固定月薪</button>
         </div>
 
         <div class="boudoir-tile">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
               <div>
-                <span class="badge badge-pink">第四根条 · 工资条</span>
-                <span class="serif-num" style="font-size:24px;font-weight:700;color:var(--primary-deep);margin-left:8px;">本月到账 ${fmtMoney(ms.monthSalary)}</span>
+                <span class="badge badge-pink">第四根条 · 固定工资</span>
+                <span class="serif-num" style="font-size:24px;font-weight:700;color:var(--primary-deep);margin-left:8px;">每月固定 ${fmtMoney(ms.salaryGoal)}${ms.monthSalary > ms.salaryGoal ? `（含补贴共 ${fmtMoney(ms.monthSalary)}）` : ""}</span>
               </div>
-              <span style="font-size:12px;color:var(--text-muted);">预期月薪刻度 ${fmtMoney(ms.salaryGoal)} · 累计记录 ${fmtMoney(ms.totalSalaryAll)}</span>
+              <span style="font-size:12px;color:var(--text-muted);">已自动计入本月总进账</span>
             </div>
             <div style="margin-top:4px;">
               ${renderPuppyProgressBar(ms.salaryPct, { tone: "salary" })}
             </div>
             <div style="font-size:11.8px;color:var(--text-muted);margin-top:5px;">
-              工资覆盖本月「已还债＋日常花销」后：<strong>${fmtMoney(roundMoney(ms.monthSalary - ms.monthRepay - ms.monthExpense))}</strong>
+              工资覆盖本月「已还债＋日常花销」后剩余：<strong>${fmtMoney(roundMoney(ms.monthSalary - ms.monthRepay - ms.monthExpense))}</strong>
             </div>
           </div>
 
           <div>
-            <div class="cat-chip-row" style="margin:4px 0 8px;">
-              ${SALARY_CATS.map((c) => `
-                <button type="button" class="cat-chip ${selectedSalaryCat === c ? "active" : ""}" style="padding:3px 10px;font-size:11.8px;" data-sal-cat="${c}">${c}</button>
-              `).join("")}
-            </div>
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
-              <input type="number" step="0.01" min="0" id="inpSalaryAmt" class="input" style="width:130px;padding:6px 10px;" placeholder="到账金额 (如6000)" />
-              <input type="text" id="inpSalaryNote" class="input" style="flex:1;min-width:140px;padding:6px 10px;" placeholder="备注（选填）" />
-              <button type="button" class="btn btn-sm btn-soft" id="btnAddSalary">＋记工资到账</button>
-              ${ms.monthSalary < ms.salaryGoal ? `<button type="button" class="btn btn-sm btn-primary" id="btnQuickSalaryGoal">✦ 一键记 ${ms.salaryGoal} 到账</button>` : ""}
+              <input type="number" step="0.01" min="0" id="inpSalaryAmt" class="input" style="width:145px;padding:6px 10px;" placeholder="额外奖金/补贴 (元)" />
+              <input type="text" id="inpSalaryNote" class="input" style="flex:1;min-width:140px;padding:6px 10px;" placeholder="备注（选填，如：绩效补贴）" />
+              <button type="button" class="btn btn-sm btn-soft" id="btnAddSalary">＋加记额外补贴</button>
             </div>
           </div>
         </div>
@@ -4303,25 +4358,7 @@
     document.getElementById("btnAddEarn").onclick = () =>
       pushSimpleMoneyRecord("earn", selectedEarnCat, "inpEarnAmt", "inpEarnNote", `赚钱进账「${selectedEarnCat}」`);
     document.getElementById("btnAddSalary").onclick = () =>
-      pushSimpleMoneyRecord("salary", selectedSalaryCat, "inpSalaryAmt", "inpSalaryNote", `「${selectedSalaryCat}」`);
-    const btnQuickSal = document.getElementById("btnQuickSalaryGoal");
-    if (btnQuickSal) {
-      btnQuickSal.onclick = () => {
-        const goalAmt = Math.max(100, roundMoney(state.money.monthlySalaryGoal || 6000));
-        state.money.records.push({
-          id: "mr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-          date: todayStr(),
-          time: nowTimeStr(),
-          type: "salary",
-          category: "固定工资",
-          amount: goalAmt,
-          note: `${todayStr().slice(0, 7)} 工资到账`
-        });
-        saveState();
-        showToast(`已记下本月工资 ¥${goalAmt} 到账，小狗已推满工资条！`);
-        renderAll();
-      };
-    }
+      pushSimpleMoneyRecord("salary", "奖金绩效", "inpSalaryAmt", "inpSalaryNote", "额外奖金/补贴");
 
     bindDebtLongBarEvents(container);
     document.getElementById("btnEditShopGoals").onclick = openEditShopGoalsModal;
@@ -4730,7 +4767,7 @@
   if ("caches" in window && location.protocol.startsWith("http")) {
     setTimeout(async () => {
       try {
-        const cache = await caches.open("xingxing-pretty-v22");
+        const cache = await caches.open("xingxing-pretty-v23");
         const priorityDogs = [
           "assets/stickers_couture/companions/COMP-03.webp",
           "assets/stickers_couture/companions/COMP-07.webp",
