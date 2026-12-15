@@ -10,7 +10,7 @@
   const LARGE_DOGS = new Set(["dog_01", "dog_06", "dog_10", "dog_12", "dog_16", "dog_19", "dog_29"]);
   const MEDIUM_DOGS = new Set(["dog_02", "dog_05", "dog_08", "dog_09", "dog_11", "dog_15", "dog_24", "dog_25", "dog_27", "dog_28"]);
 
-  const ASSET_VER = "v=17";
+  const ASSET_VER = "v=20";
   function verUrl(p) {
     if (!p) return "assets/icon-192.png";
     return p.includes("?") ? p : `${p}?${ASSET_VER}`;
@@ -226,8 +226,8 @@
     {
       wing: 1,
       title: "左卷 · 下午茶丝绒花厅",
-      sketch: "assets/style_lab/gh_wing1_sketch.webp?v=12",
-      color: "assets/style_lab/gh_wing1_color.webp?v=12",
+      sketch: "assets/style_lab/gh_wing1_sketch.webp?v=20",
+      color: "assets/style_lab/gh_wing1_color.webp?v=20",
       dogs: [
         { id: "dog_03", x: 12.2, y: 74.0, rx: 6.2, ry: 11.5, act: "钻在玫瑰藤篮里和伯恩山碰鼻子" },
         { id: "dog_01", x: 22.8, y: 73.5, rx: 8.6, ry: 15.8, act: "大体型卧守青瓷茶壶温柔低头互动" },
@@ -244,8 +244,8 @@
     {
       wing: 2,
       title: "中卷 · 玫瑰喷泉阳光庭",
-      sketch: "assets/style_lab/gh_wing2_sketch.webp?v=12",
-      color: "assets/style_lab/gh_wing2_color.webp?v=12",
+      sketch: "assets/style_lab/gh_wing2_sketch.webp?v=20",
+      color: "assets/style_lab/gh_wing2_color.webp?v=20",
       dogs: [
         { id: "dog_02", x: 16.8, y: 61.5, rx: 7.2, ry: 11.8, act: "压低前身嘴叼带露玫瑰枝递给喜乐蒂" },
         { id: "dog_25", x: 25.8, y: 61.5, rx: 6.2, ry: 11.5, act: "抬起前爪温柔轻碰边牧送来的玫瑰" },
@@ -262,8 +262,8 @@
     {
       wing: 3,
       title: "右卷 · 芭蕾落地镜梳妆廊",
-      sketch: "assets/style_lab/gh_wing3_sketch.webp?v=12",
-      color: "assets/style_lab/gh_wing3_color.webp?v=12",
+      sketch: "assets/style_lab/gh_wing3_sketch.webp?v=20",
+      color: "assets/style_lab/gh_wing3_color.webp?v=20",
       dogs: [
         { id: "dog_28", x: 15.6, y: 54.5, rx: 6.6, ry: 12.2, act: "趴在粉丝绒沙发上拨开鎏金八音首饰盒" },
         { id: "dog_27", x: 27.6, y: 55.5, rx: 6.8, ry: 11.5, act: "小绵羊贝灵顿嘴叼真丝眼罩依偎同伴" },
@@ -365,6 +365,10 @@
 
   function applyBodyThemeClasses() {
     document.body.className = `style-${state.styleId} font-${state.fontMode}`;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", state.styleId === "s3" ? "#785d52" : (state.styleId === "s4" ? "#f9d8e4" : "#dfece6"));
+    }
   }
 
   function getTimeGreeting() {
@@ -401,22 +405,28 @@
     return { companion: c, img: stickerSrc(rawImg) };
   }
 
-  // 当前陪伴小狗一步步往前走的动态进度条（换哪只小狗陪伴，全站包括还账条在内的进度条就实时变成哪只小狗往前走）
+  // 还原原版工作台设计：小狗正卡在线段正中间（top: 50%），像滑块一样推着身后的进度条一步步走向右端终点碗/勋章，绝不悬空漂浮！
   function renderPuppyProgressBar(pct, opts) {
     const o = opts || {};
     const clamped = Math.max(0, Math.min(100, Math.round(pct || 0)));
-    const dogLeft = Math.max(6, Math.min(91, clamped));
     const { companion, img } = getCompanion();
     const wrapCls = o.compact ? "puppy-walk-wrap compact" : "puppy-walk-wrap";
     const trackCls = o.tone === "debt" ? "puppy-walk-track debt-track" : "puppy-walk-track";
     const fillCls = o.tone ? `puppy-walk-fill tone-${o.tone}` : "puppy-walk-fill";
+    const bowlImg = verUrl("assets/stickers_couture/small/CS-17.webp");
     return `
-      <div class="${wrapCls}" title="${companion.name}陪你走到 ${clamped}%">
-        <img class="puppy-walker-dog" src="${img}" alt="${companion.name}" style="left:${dogLeft}%;" />
+      <div class="${wrapCls}" title="${companion.name}正推着进度走到 ${clamped}%">
         <div class="${trackCls}">
           <div class="${fillCls}" style="width:${clamped}%;"></div>
+          <span class="puppy-step-dot" style="left:33.3%;"></span>
+          <span class="puppy-step-dot" style="left:66.6%;"></span>
+          <span class="puppy-walker-node ${clamped >= 100 ? "at-goal" : ""}" style="left:${clamped}%;">
+            <img class="puppy-walker-dog" src="${img}" alt="${companion.name}" />
+          </span>
         </div>
-        <span class="puppy-walk-goal ${clamped >= 100 ? "reached" : ""}">✦</span>
+        <span class="puppy-walk-goal ${clamped >= 100 ? "reached" : ""}" title="${clamped >= 100 ? "已抵达终点！" : "终点小食碗"}">
+          <img src="${bowlImg}" alt="终点" class="puppy-goal-bowl" />
+        </span>
       </div>
     `;
   }
@@ -854,47 +864,43 @@
     const toneLabel = state.stickerToneMode === "matched" ? "贴纸：随风格高定调色" : "贴纸：原版配色";
 
     header.innerHTML = `
-      <div class="top-row-main">
-        <div class="greeting-block" id="btnPickCompanion" title="点击更换陪伴小狗">
-          <img class="companion-avatar" src="${img}" alt="${companion.name}" />
-          <div>
-            <div class="greeting-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div class="greeting-block" id="btnPickCompanion" style="flex:1;min-width:0;" title="点击更换陪伴小狗">
+          <img class="companion-avatar" src="${img}" alt="${companion.name}" style="width:58px;height:58px;border-radius:18px;" />
+          <div style="min-width:0;">
+            <div class="greeting-title" style="font-size:21px;letter-spacing:0.1em;">
               <span>${getTimeGreeting()}</span>
             </div>
-            <div class="greeting-sub">${companion.name}陪你 · 今天也要好好照顾自己呀</div>
+            <div class="greeting-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${companion.name}陪你 · 每步已自动保存</div>
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-          <div class="curfew-pill ${curfew.isPast22 ? "late" : ""}" id="btnEditCurfewTop" style="cursor:pointer;" title="点击修改每日收工时间">${curfew.text} ✎</div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn btn-sm btn-soft" id="btnGoDrawTop">可抽 ${state.drawsAvailable} · 爪爪 ${state.pawsAvailable}</button>
-            <button type="button" class="btn btn-sm btn-ghost" id="btnBackupModal">存档</button>
-          </div>
-        </div>
+        <button type="button" class="btn btn-sm btn-ghost" style="flex-shrink:0;padding:5px 10px;font-size:11.5px;" id="btnBackupModal" title="平时自动保存无需点击，仅换手机备份时用">换机备份</button>
       </div>
 
-      <!-- 三款极繁风格自由来回切换（去掉数字编号 · 共用同一份贴纸与打卡账本！） -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:10px;">
+        <div class="curfew-pill ${curfew.isPast22 ? "late" : ""}" id="btnEditCurfewTop" style="cursor:pointer;flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;" title="点击修改每日收工时间">${curfew.text} ✎</div>
+        <button type="button" class="btn btn-sm btn-soft" style="flex-shrink:0;white-space:nowrap;" id="btnGoDrawTop">✦ 可抽 ${state.drawsAvailable} · 爪爪 ${state.pawsAvailable}</button>
+      </div>
+
+      <!-- 三款极繁风格自由来回切换（单行工整对齐 · 共用同一份贴纸与打卡账本！） -->
       <div class="style-switcher-bar">
         <div class="style-three-grid">
           <button type="button" class="style-pill-btn ${state.styleId === "s1" ? "active" : ""}" data-set-style="s1">
-            樱花薄荷洛可可
-            <span class="style-pill-sub">粉绿均匀 · 刺绣雕花</span>
+            樱花薄荷宫廷
+            <span class="style-pill-sub">粉绿均匀刺绣</span>
           </button>
           <button type="button" class="style-pill-btn ${state.styleId === "s3" ? "active" : ""}" data-set-style="s3">
             可可波点手账
-            <span class="style-pill-sub">金属活页 · 蕾丝曲别针</span>
+            <span class="style-pill-sub">活页蕾丝别针</span>
           </button>
           <button type="button" class="style-pill-btn ${state.styleId === "s4" ? "active" : ""}" data-set-style="s4">
-            草莓芭蕾蕾丝绘本
-            <span class="style-pill-sub">竖条蕾丝 · 芭蕾纱裙</span>
+            草莓芭蕾绘本
+            <span class="style-pill-sub">竖条芭蕾纱裙</span>
           </button>
         </div>
-        <div class="top-aux-row">
-          <span style="font-size:11.5px;color:var(--text-muted);">✦ 三套风格共用全部贴纸收藏、花瓣进度与许愿单</span>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 9px;font-size:11.5px;" id="btnCycleFont">${fontLabelMap[state.fontMode]}</button>
-            <button type="button" class="btn btn-sm btn-ghost" style="padding:3px 9px;font-size:11.5px;" id="btnToggleStickerTone">${toneLabel}</button>
-          </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px;">
+          <button type="button" class="btn btn-sm btn-ghost" style="padding:5px 6px;font-size:11.5px;width:100%;white-space:nowrap;" id="btnCycleFont">${fontLabelMap[state.fontMode]}</button>
+          <button type="button" class="btn btn-sm btn-ghost" style="padding:5px 6px;font-size:11.5px;width:100%;white-space:nowrap;" id="btnToggleStickerTone">${toneLabel}</button>
         </div>
       </div>
     `;
@@ -944,7 +950,7 @@
               ${t.ico}
               ${t.badge > 0 ? `
                 <span class="nav-paw-cameo" title="有 ${t.badge} 次待抽取/点亮惊喜">
-                  <img class="nav-paw-cameo-img" src="assets/nav_heads/badge_paw_cameo.webp?v=12" alt="" aria-hidden="true" />
+                  <img class="nav-paw-cameo-img" src="assets/nav_heads/badge_paw_cameo.webp?v=20" alt="" aria-hidden="true" />
                   <span class="nav-paw-num ${t.badge >= 10 ? "is-double" : ""}">${t.badge}</span>
                 </span>
               ` : ""}
@@ -1006,7 +1012,7 @@
             <p class="card-desc">点右上角或往下拉花毯舞台，即可打开伙伴花房抽取新小狗角色、最多带 3 只伙伴同坐阳光花毯（已解锁 ${state.unlockedDogs.length}/${CATALOG.companions.length} 种）</p>
           </div>
           <button type="button" class="btn btn-sm btn-primary" id="btnTopRightDrawer">
-            换今天的伙伴 · ${displayTrio.length}/3 ${state.homeDrawerOpen ? "▴" : "▾"}
+            换伙伴 · ${displayTrio.length}/3 ${state.homeDrawerOpen ? "▴" : "▾"}
           </button>
         </div>
 
@@ -1039,7 +1045,7 @@
 
           <div>
             <div class="pull-handle-bar" id="btnPullHandle">
-              <span>${state.homeDrawerOpen ? "▴ 收起小狗伙伴花房" : `⌄ 下拉展开小狗伙伴花房 · 揭晓新角色（可用小爪爪 ${state.pawsAvailable}）`}</span>
+              <span>${state.homeDrawerOpen ? "▴ 收起小狗伙伴花房" : `▾ 展开伙伴花房 · 揭晓新小狗（爪爪 ${state.pawsAvailable}）`}</span>
             </div>
           </div>
         </div>
@@ -1133,7 +1139,7 @@
               <div style="font-size:12px;color:var(--text-muted);margin-bottom:7px;">已完成 ${doneWorkCnt} / ${totalWorkCnt} 项 · ${getCurfewTimeStr()}前拉闸</div>
               <span class="badge ${state.rewardedToday.work ? "badge-mint" : "badge-pink"}">${state.rewardedToday.work ? "✓ 今日贴纸已入账" : "进房推进 →"}</span>
             </div>
-            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-03.webp?v=12" alt="工作小狗" />
+            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-03.webp?v=20" alt="工作小狗" />
           </div>
 
           <div class="pillar-boutique-card ${state.rewardedToday.sport ? "done" : ""}" onclick="window._goTab('sport')">
@@ -1145,7 +1151,7 @@
               <div style="font-size:12px;color:var(--text-muted);margin-bottom:7px;">百日蜕变已亮 ${state.wall100Days.length} / 100 天</div>
               <span class="badge ${state.rewardedToday.sport ? "badge-mint" : "badge-pink"}">${state.rewardedToday.sport ? "✓ 今日贴纸已入账" : "进房跟练 →"}</span>
             </div>
-            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-12.webp?v=12" alt="运动小狗" />
+            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-12.webp?v=20" alt="运动小狗" />
           </div>
 
           <div class="pillar-boutique-card ${state.rewardedToday.beauty ? "done" : ""}" onclick="window._goTab('beauty')">
@@ -1157,7 +1163,7 @@
               <div style="font-size:12px;color:var(--text-muted);margin-bottom:7px;">擦脸 · 黑芝麻梳头 · 维生素</div>
               <span class="badge ${state.rewardedToday.beauty ? "badge-mint" : "badge-pink"}">${state.rewardedToday.beauty ? "✓ 今日贴纸已入账" : "进房护理 →"}</span>
             </div>
-            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-07.webp?v=12" alt="变美小狗" />
+            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-07.webp?v=20" alt="变美小狗" />
           </div>
 
           <div class="pillar-boutique-card ${state.rewardedToday.makeup ? "done" : ""}" onclick="window._goTab('makeup')">
@@ -1169,7 +1175,7 @@
               <div style="font-size:12px;color:var(--text-muted);margin-bottom:7px;">零基础镜前实战 · 标准眉母版</div>
               <span class="badge ${state.rewardedToday.makeup ? "badge-mint" : "badge-pink"}">${state.rewardedToday.makeup ? "✓ 今日贴纸已入账" : "进房练习 →"}</span>
             </div>
-            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-08.webp?v=12" alt="化妆小狗" />
+            <img class="pillar-dog-thumb" src="assets/stickers_couture/companions/COMP-08.webp?v=20" alt="化妆小狗" />
           </div>
         </div>
       </section>
@@ -1179,7 +1185,7 @@
         <section class="card">
           <div class="card-header">
             <div style="display:flex;align-items:center;gap:10px;">
-              <img src="assets/stickers_couture/small/CS-08.webp?v=12" alt="眼罩" style="width:42px;height:42px;object-fit:contain;" />
+              <img src="assets/stickers_couture/small/CS-08.webp?v=20" alt="眼罩" style="width:42px;height:42px;object-fit:contain;" />
               <div>
                 <h2 class="card-title">美容觉睡眠舱</h2>
                 <p class="card-desc">
@@ -1224,7 +1230,7 @@
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
               <span class="badge ${state.food.active ? "badge-mint" : "badge-muted"}">${state.food.active ? "运行中" : "冷启动待机"}</span>
-              <img src="assets/stickers_couture/companions/COMP-10.webp?v=12" alt="饮食小狗" style="width:52px;height:52px;object-fit:contain;" />
+              <img src="assets/stickers_couture/companions/COMP-10.webp?v=20" alt="饮食小狗" style="width:52px;height:52px;object-fit:contain;" />
             </div>
             <h2 class="card-title">干净饮食 & 食材单</h2>
             <p class="card-desc" style="margin-top:5px;">
@@ -1458,8 +1464,8 @@
           </div>
         </div>
         <div class="hero-art-cameo">
-          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-03.webp?v=12" alt="工作雪纳瑞" />
-          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-09.webp?v=12" alt="火漆印" />
+          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-03.webp?v=20" alt="工作雪纳瑞" />
+          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-09.webp?v=20" alt="火漆印" />
         </div>
       </div>
 
@@ -1523,26 +1529,28 @@
         </div>
 
         ${!curfew.isPast22 ? `
-          <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap;padding:11px;border-radius:16px;background:var(--card-warm);border:1px dashed var(--border);">
-            <input id="inpNewWork" class="input" style="flex:1;min-width:160px;" placeholder="写下今天必完的一项工作..." />
-            <select id="selWorkHours" class="select">
-              <option value="0.5">0.5小时</option>
-              <option value="1" selected>1小时</option>
-              <option value="1.5">1.5小时</option>
-              <option value="2">2小时</option>
-              <option value="3">3小时</option>
-            </select>
-            <button type="button" class="btn btn-soft" id="btnAddWork">＋加入军令单</button>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:13px;padding:11px;border-radius:16px;background:var(--card-warm);border:1px dashed var(--border);">
+            <input id="inpNewWork" class="input" style="width:100%;" placeholder="写下今天必完的一项工作..." />
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="selWorkHours" class="select" style="flex:0 0 112px;">
+                <option value="0.5">0.5小时</option>
+                <option value="1" selected>1小时</option>
+                <option value="1.5">1.5小时</option>
+                <option value="2">2小时</option>
+                <option value="3">3小时</option>
+              </select>
+              <button type="button" class="btn btn-soft" style="flex:1;" id="btnAddWork">＋加入今日军令单</button>
+            </div>
           </div>
         ` : ""}
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:12px;border-top:1px dashed var(--border);">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:13px;padding-top:12px;border-top:1px dashed var(--border);">
           ${!state.workLocked ? `
-            <button type="button" class="btn btn-primary" id="btnLockWork" ${tasks.length === 0 ? "disabled" : ""}>
+            <button type="button" class="btn btn-primary" style="width:100%;" id="btnLockWork" ${tasks.length === 0 ? "disabled" : ""}>
               ✦ 火漆盖章锁定今日军令状（锁后禁偷删）
             </button>
           ` : `
-            <span style="font-size:13px;color:var(--mint);font-weight:600;">
+            <span style="font-size:13px;color:var(--mint);font-weight:600;text-align:center;">
               ${state.rewardedToday.work ? `✦ 今日工作已在 ${curfew.timeStr} 前全部清盘，贴纸已入账！` : `✦ 已火漆锁盘：今晚 ${curfew.timeStr} 前全部勾完即领今日工作贴纸`}
             </span>
           `}
@@ -1673,8 +1681,8 @@
           </div>
         </div>
         <div class="hero-art-cameo">
-          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-12.webp?v=12" alt="芭蕾蝴蝶犬" />
-          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-05.webp?v=12" alt="芭蕾足尖鞋" />
+          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-12.webp?v=20" alt="芭蕾蝴蝶犬" />
+          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-05.webp?v=20" alt="芭蕾足尖鞋" />
         </div>
       </div>
 
@@ -1731,7 +1739,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">8 分钟 90/90 肋骨内收呼吸</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">仰卧双脚踩墙 · 鼻吸3秒缩唇慢呼5秒沉下肋</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-13.webp?v=12" alt="呼吸球" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-13.webp?v=20" alt="呼吸球" />
               </div>
               <div class="boudoir-foot">
                 <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
@@ -1749,7 +1757,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">开髋与大腿内侧拉伸</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">可直接选电脑/手机本地视频在页内跟练</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-16.webp?v=12" alt="花朵软垫" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-16.webp?v=20" alt="花朵软垫" />
               </div>
               <div class="boudoir-foot">
                 <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
@@ -1815,7 +1823,7 @@
           <div class="boudoir-tile" style="margin-bottom:12px;background:var(--hero-bg);">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
               <div style="display:flex;align-items:center;gap:11px;">
-                <img src="assets/stickers_couture/companions/COMP-04.webp?v=12" alt="芭杆灵缇" style="width:56px;height:56px;object-fit:contain;" />
+                <img src="assets/stickers_couture/companions/COMP-04.webp?v=20" alt="芭杆灵缇" style="width:56px;height:56px;object-fit:contain;" />
                 <div>
                   <span class="badge badge-pink">欧阳春晓《芭杆14天挑战》推荐接续</span>
                   <div style="font-family:var(--title-font);font-size:17px;margin-top:3px;">${nextBarre.label} · ${nextBarre.duration}</div>
@@ -2156,8 +2164,8 @@
           </div>
         </div>
         <div class="hero-art-cameo">
-          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-07.webp?v=12" alt="棉花面纱犬" />
-          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-37.webp?v=12" alt="玫瑰面霜罐" />
+          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-07.webp?v=20" alt="棉花面纱犬" />
+          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-37.webp?v=20" alt="玫瑰面霜罐" />
         </div>
       </div>
 
@@ -2196,7 +2204,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">早间擦脸 · 保湿霜与防晒</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">温水轻洗不拔干 · 顺纹理轻按吸收</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-01.webp?v=12" alt="香水晨露" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-01.webp?v=20" alt="香水晨露" />
               </div>
               <div class="boudoir-foot">
                 <span style="font-size:12px;color:var(--text-muted);">${bc.amFace ? "✓ 早间已水润出门" : "起床洗漱顺手勾"}</span>
@@ -2211,7 +2219,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">晚间擦脸 · 趁微湿厚涂面霜</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">收工后温和洁面，封住整晚水分</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-37.webp?v=12" alt="玫瑰面霜" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-37.webp?v=20" alt="玫瑰面霜" />
               </div>
               <div class="boudoir-foot">
                 <span style="font-size:12px;color:var(--text-muted);">${bc.pmFace ? "✓ 晚间修护已封层" : `${getCurfewTimeStr()} 收工后涂抹`}</span>
@@ -2226,7 +2234,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">1 小平勺（10g）纯熟黑芝麻粉</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">严控不超 15g，补铁锌维E养发根</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-44.webp?v=12" alt="青瓷黑芝麻罐" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-44.webp?v=20" alt="青瓷黑芝麻罐" />
               </div>
               <div class="boudoir-foot">
                 <span style="font-size:12px;color:var(--text-muted);">${bc.sesame10g ? "✓ 今日 10g 已吃" : "早餐或加餐挖一平勺"}</span>
@@ -2241,7 +2249,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">干发宽齿梳轻柔梳头 5 分钟</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">绝不拉扯湿发、不硬刮头皮</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-02.webp?v=12" alt="珍珠宽齿梳" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-02.webp?v=20" alt="珍珠宽齿梳" />
               </div>
               <div class="boudoir-foot">
                 <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
@@ -2258,7 +2266,7 @@
         <section class="card">
           <div class="card-header">
             <div style="display:flex;align-items:center;gap:10px;">
-              <img src="assets/stickers_couture/small/CS-43.webp?v=12" alt="珍珠维他命盒" style="width:46px;height:46px;object-fit:contain;" />
+              <img src="assets/stickers_couture/small/CS-43.webp?v=20" alt="珍珠维他命盒" style="width:46px;height:46px;object-fit:contain;" />
               <div>
                 <h2 class="card-title">每日随餐内服维他命三格盒</h2>
                 <p class="card-desc">D3+K2 随含油脂正餐吸收翻倍；复合 B 白天吃照顾头皮水油代谢。</p>
@@ -2341,7 +2349,7 @@
                     </select> 天 1 次
                   </div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-03.webp?v=12" alt="面膜粉扑" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-03.webp?v=20" alt="面膜粉扑" />
               </div>
               <div class="boudoir-foot">
                 <span style="font-size:11.5px;color:var(--text-muted);">敷完清水轻冲后锁面霜</span>
@@ -2358,7 +2366,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">粉晶面部轻刮痧（一周 2 次）</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">涂足精华油 · 极轻力单向提拉下颌线（绝不干刮）</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-38.webp?v=12" alt="粉晶刮痧板" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-38.webp?v=20" alt="粉晶刮痧板" />
               </div>
 
               <!-- 专属放课框：可粘贴你喜欢的刮痧跟练链接，也可直接选本地视频在框内播放 -->
@@ -2400,7 +2408,7 @@
                     ${acidBlockedReason || "干皮缓冲法：涂酸15分钟后叠涂温和身体乳"}
                   </div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-39.webp?v=12" alt="精华滴管" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-39.webp?v=20" alt="精华滴管" />
               </div>
               <div class="boudoir-foot">
                 <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
@@ -2421,7 +2429,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">玫瑰温水奶浴（每 10 天 1 次）</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">水温不超 39℃ 防干痒，出浴趁湿涂乳</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-21.webp?v=12" alt="泡泡软毛刷" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-21.webp?v=20" alt="泡泡软毛刷" />
               </div>
               <div class="boudoir-foot">
                 <span style="font-size:11.5px;color:var(--text-muted);">自动与刷酸日错峰</span>
@@ -2436,7 +2444,7 @@
                   <div class="task-label" style="font-size:14.5px;font-weight:600;">照母版清眉周小杂毛（每 6 天）</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">涂乳液润滑，只清母版框外小黑茬</div>
                 </div>
-                <img class="boudoir-art" src="assets/stickers_couture/small/CS-04.webp?v=12" alt="雕花手镜" />
+                <img class="boudoir-art" src="assets/stickers_couture/small/CS-04.webp?v=20" alt="雕花手镜" />
               </div>
               <div class="boudoir-foot">
                 ${renderPrivPhotoBtn("brow_master", "我的标准眉型母版 & 修眉进化私密册", "第1张存入店里修好的标准素眉母版照，以后每6天修完拍一张比对眉框干净度", "眉型母版册", "张")}
@@ -2452,7 +2460,7 @@
                     <div class="task-label" style="font-size:14.5px;font-weight:600;">温和脱毛（每 15 天 · 可毕业）</div>
                     <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">打卡后自动锁定前后 48h 禁刷酸</div>
                   </div>
-                  <img class="boudoir-art" src="assets/stickers_couture/small/CS-31.webp?v=12" alt="华夫格浴巾" />
+                  <img class="boudoir-art" src="assets/stickers_couture/small/CS-31.webp?v=20" alt="华夫格浴巾" />
                 </div>
                 <div class="boudoir-foot">
                   <button type="button" class="btn btn-sm btn-ghost" id="btnGradDepil">脱完毕业</button>
@@ -2762,8 +2770,8 @@
           </div>
         </div>
         <div class="hero-art-cameo">
-          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-08.webp?v=12" alt="奶金约克夏" />
-          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-41.webp?v=12" alt="天鹅腮红盒" />
+          <img class="hero-dog-img" src="assets/stickers_couture/companions/COMP-08.webp?v=20" alt="奶金约克夏" />
+          <img class="hero-prop-float" src="assets/stickers_couture/small/CS-41.webp?v=20" alt="天鹅腮红盒" />
         </div>
       </div>
 
@@ -2786,7 +2794,7 @@
                   <h2 class="card-title" style="font-size:19px;">${nextLesson.title}</h2>
                   <p class="card-desc" style="margin-top:5px;">导师：<strong>${nextLesson.teacher}</strong> · 核心要领：${nextLesson.focus}</p>
                 </div>
-                <img src="assets/stickers_couture/small/CS-42.webp?v=12" alt="雕花口红" style="width:58px;height:58px;object-fit:contain;" />
+                <img src="assets/stickers_couture/small/CS-42.webp?v=20" alt="雕花口红" style="width:58px;height:58px;object-fit:contain;" />
               </div>
               <div class="boudoir-foot">
                 <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
@@ -2877,7 +2885,7 @@
             </div>
           </div>
           <div class="wish-blank-frame" style="margin-bottom:0;padding:22px 16px;">
-            <img src="assets/stickers_couture/small/CS-04.webp?v=12" alt="雕花手镜" style="width:54px;height:54px;object-fit:contain;margin-bottom:6px;" />
+            <img src="assets/stickers_couture/small/CS-04.webp?v=20" alt="雕花手镜" style="width:54px;height:54px;object-fit:contain;margin-bottom:6px;" />
             <div style="font-family:var(--title-font);font-size:16px;margin-bottom:5px;">🔒 眉型母版照已置于二级隐私保护中</div>
             <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">去店里修眉记得叮嘱：「只要自然日常款清杂毛，千万别刮太细、别剃掉后半截眉尾！」</div>
             ${renderPrivPhotoBtn("brow_master", "我的标准眉型母版 & 修眉进化私密册", "第1张存入店里定型的标准素眉母版，后续每次修完或画完眉毛拍一张并排比对", "打开私密眉型母版册", "张")}
@@ -3314,7 +3322,7 @@
 
         ${state.wishes.length === 0 ? `
           <div class="wish-blank-frame">
-            <img src="assets/stickers_couture/small/CS-12.webp?v=12" alt="首饰音乐盒" style="width:54px;height:54px;object-fit:contain;margin-bottom:4px;" />
+            <img src="assets/stickers_couture/small/CS-12.webp?v=20" alt="首饰音乐盒" style="width:54px;height:54px;object-fit:contain;margin-bottom:4px;" />
             <div style="font-family:var(--title-font);font-size:15.5px;letter-spacing:0.08em;margin-bottom:3px;">✦ 许愿架已为你留空 ✦</div>
             <div style="font-size:12.5px;color:var(--text-muted);">想买什么漂亮物件或奖励自己什么，就在下方亲手写进去吧</div>
           </div>
@@ -3322,7 +3330,7 @@
           <div class="bento-2col" style="margin-bottom:10px;">
             ${state.wishes.map((w) => `
               <div class="wish-ticket" style="margin-bottom:0;">
-                <img src="assets/stickers_couture/small/CS-12.webp?v=12" alt="礼物" style="width:44px;height:44px;object-fit:contain;flex-shrink:0;" />
+                <img src="assets/stickers_couture/small/CS-12.webp?v=20" alt="礼物" style="width:44px;height:44px;object-fit:contain;flex-shrink:0;" />
                 <div style="min-width:0;flex:1;">
                   <div style="font-size:14px;font-weight:600;word-break:break-word;">${escapeHtml(w.text)}</div>
                   <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
@@ -4666,9 +4674,12 @@
 
   function openBackupModal() {
     openModal(`
-      <h3 style="font-family:var(--title-font);margin:0 0 6px;font-size:18px;">✦ 私密存档备份 & 恢复</h3>
-      <p style="font-size:12.5px;color:var(--text-muted);line-height:1.55;">
-        所有记录、眉型母版照、你自己填的许愿单和攒下的全部贴纸都只保存在你自己的设备里。随时可导出备份文件留存：
+      <h3 style="font-family:var(--title-font);margin:0 0 6px;font-size:18px;">✦ 换新手机备份 & 恢复</h3>
+      <div style="background:var(--mint-soft);border:1px solid #9fd4be;border-radius:14px;padding:9px 12px;font-size:12px;color:var(--mint);margin-bottom:9px;line-height:1.5;">
+        <strong>平时完全不用手动点这里！</strong> 你每天打勾、记账、改收工时间和存入的对比照，在点下的那一秒就已 100% 自动保存在你这台手机里了。
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);line-height:1.55;margin:0;">
+        只有以后换新手机、或者你想额外导出一份存档文件发到微信/电脑留底时，才用到下方按钮：
       </p>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
         <button type="button" class="btn btn-primary" id="btnExportJson">导出我的完整存档 (.json)</button>
@@ -4747,19 +4758,37 @@
   if (navigator.storage && typeof navigator.storage.persist === "function") {
     navigator.storage.persist().catch(() => {});
   }
-  // 首次打开空闲后静默把全部高定贴纸缓存在手机离线库里，出门断网抽卡翻册也秒出图
+  // 首次打开 6 秒后，以每次仅 2 张的温和排队方式静默缓存贴纸，绝不抢占当前页面可见小狗的加载带宽！
   if ("caches" in window && location.protocol.startsWith("http")) {
-    setTimeout(() => {
-      const urls = new Set();
-      (STICKERS.small || []).forEach((s) => s.img && urls.add(verUrl(s.img)));
-      (STICKERS.big || []).forEach((b) => b.img && urls.add(verUrl(b.img)));
-      (CATALOG.companions || []).forEach((c) => c.img && urls.add(verUrl(c.img)));
-      caches.open("xingxing-pretty-v19").then((cache) => {
-        Array.from(urls).forEach((u) => {
-          cache.match(u).then((hit) => { if (!hit) cache.add(u).catch(() => {}); });
-        });
-      }).catch(() => {});
-    }, 2500);
+    setTimeout(async () => {
+      try {
+        const cache = await caches.open("xingxing-pretty-v20");
+        const priorityDogs = [
+          "assets/stickers_couture/companions/COMP-03.webp",
+          "assets/stickers_couture/companions/COMP-07.webp",
+          "assets/stickers_couture/companions/COMP-08.webp",
+          "assets/stickers_couture/companions/COMP-12.webp",
+          "assets/stickers_couture/companions/COMP-04.webp",
+          "assets/stickers_couture/companions/COMP-10.webp"
+        ].map(verUrl);
+        const urls = new Set(priorityDogs);
+        (CATALOG.companions || []).forEach((c) => c.img && urls.add(verUrl(c.img)));
+        (STICKERS.small || []).forEach((s) => s.img && urls.add(verUrl(s.img)));
+        (STICKERS.big || []).forEach((b) => b.img && urls.add(verUrl(b.img)));
+        const queue = Array.from(urls);
+        let cursor = 0;
+        async function worker() {
+          while (cursor < queue.length) {
+            const u = queue[cursor++];
+            try {
+              const hit = await cache.match(u, { ignoreSearch: true });
+              if (!hit) await cache.add(u);
+            } catch (_) {}
+          }
+        }
+        await Promise.all([worker(), worker()]);
+      } catch (_) {}
+    }, 6000);
   }
 
   async function syncPhotoVaultCounts() {
