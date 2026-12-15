@@ -1,0 +1,2532 @@
+/* ==========================================================================
+   星星 · 三大极繁主义可切换高定主题引擎 (Maximalist Rococo Couture UI v6)
+   - style-s1: 第一款 · 50/50 粉绿均匀交织 · 法式宫廷樱花薄荷洛可可刺绣沙龙风
+   - style-s3: 第三款 · 可可摩卡波点金属双线圈活页拼贴手账风（撕边纸+蕾丝胶带+回形针+火漆印）
+   - style-s4: 第四款 · 立体精装千层草莓蕾丝折页绘本礼盒风（莓果丝绒底台+多层书页厚度+浮雕压线）
+   ========================================================================== */
+
+:root {
+  --gold: #c79d61;
+  --gold-deep: #a67c40;
+  --gold-light: #edd7b4;
+  --mint: #3e8f72;
+  --mint-soft: #e3f4ed;
+  --rose: #d87494;
+  --rose-soft: #fde9f0;
+  --amber: #b77324;
+  --amber-soft: #fdf1df;
+  --blue: #5a78b4;
+  --blue-soft: #ebf0fa;
+  --danger: #c64d5d;
+  --danger-soft: #fdebed;
+  --title-font: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", "STSong", serif;
+}
+
+/* 三款纯个人中文字风 */
+body.font-slender { --title-font: "Noto Serif SC", "Songti SC", "STSong", serif; }
+body.font-glow    { --title-font: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", serif; }
+body.font-hand    { --title-font: "Kaiti SC", "STKaiti", "ZCOOL XiaoWei", serif; }
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   STYLE ① · 第一款：50/50 粉绿均匀交织 · 法式宫廷樱花薄荷洛可可风 (style-s1)
+   （薄荷青绿 50% × 樱花玫瑰粉 50% × 香槟金雕花与立体白刺绣蕾丝）
+   ========================================================================== */
+body.style-s1 {
+  --text: #382730;
+  --text-muted: #6c5b63;
+  --primary: #db7c9b;          /* 樱花玫瑰缎带主色（平衡薄荷青绿底框） */
+  --primary-deep: #b85274;
+  --primary-soft: #fdebf1;
+  --secondary-mint: #4c967b;   /* 巴黎薄荷青绿副主色 */
+  --secondary-mint-soft: #dff2ea;
+  --card-bg: linear-gradient(155deg, rgba(255, 251, 253, 0.98) 0%, rgba(244, 252, 248, 0.96) 50%, rgba(254, 244, 248, 0.97) 100%);
+  --card-warm: #fdf7f9;
+  --hero-bg: linear-gradient(135deg, #fceaf0 0%, #fffdf9 48%, #e2f3eb 100%);
+  --border: #d9b8c4;
+  --border-strong: #8fc0ab;
+  --slot-bg: radial-gradient(circle at 35% 30%, #ffffff, #fce9f0 55%, #d9efe5 100%);
+  --slot-empty: #f4ecef;
+  --cloud-1: #fffafc;
+  --cloud-2: #dcefe6;
+  --seal-glow: rgba(219, 124, 155, 0.48);
+  --nav-bg: linear-gradient(180deg, rgba(255, 250, 252, 0.96) 0%, rgba(235, 248, 242, 0.97) 55%, rgba(253, 239, 245, 0.98) 100%);
+
+  /* 50% 樱花雾粉 × 50% 巴黎薄荷青绿 洛可可真丝提花壁纸 */
+  background-color: #dfece6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-width='1.15'%3E%3Cpath d='M42 8c8 10 18 12 18 22s-10 14-18 24C34 44 24 40 24 30S34 18 42 8z' stroke='%23c89e63' stroke-opacity='0.34'/%3E%3Ccircle cx='42' cy='30' r='4.5' fill='%23f7c6d6' fill-opacity='0.55' stroke='%23c89e63' stroke-opacity='0.45'/%3E%3Cpath d='M10 62c6-7 14-7 20 0' stroke='%236ba68e' stroke-opacity='0.36'/%3E%3Cpath d='M54 62c6-7 14-7 20 0' stroke='%23d9829e' stroke-opacity='0.36'/%3E%3Ccircle cx='20' cy='18' r='2.4' fill='%239fd2bc' fill-opacity='0.65'/%3E%3Ccircle cx='64' cy='18' r='2.4' fill='%23f4bdd0' fill-opacity='0.75'/%3E%3Ccircle cx='42' cy='70' r='2.2' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 16% 18%, rgba(252, 212, 226, 0.72), transparent 46%),
+    radial-gradient(circle at 84% 22%, rgba(176, 222, 202, 0.76), transparent 48%),
+    radial-gradient(circle at 78% 80%, rgba(251, 214, 228, 0.68), transparent 48%),
+    radial-gradient(circle at 20% 82%, rgba(182, 225, 206, 0.74), transparent 50%),
+    linear-gradient(135deg, #cde6da 0%, #f7dfe8 36%, #d5ece1 68%, #f6dce6 100%);
+  background-attachment: fixed;
+}
+
+/* 第一款专属：桌面与手机皆精致的法式宫廷沙龙画册外框（彻底告别大屏空旷感） */
+body.style-s1 .app-shell {
+  max-width: 736px;
+  margin: 14px auto 34px;
+  padding: 20px 20px 36px;
+  border-radius: 32px;
+  background:
+    linear-gradient(160deg, rgba(255, 250, 252, 0.84) 0%, rgba(236, 249, 243, 0.84) 50%, rgba(254, 243, 247, 0.86) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 0 2px rgba(201, 160, 99, 0.45),
+    0 0 0 8px rgba(255, 255, 255, 0.55),
+    0 22px 54px rgba(84, 52, 66, 0.16),
+    inset 0 0 0 2px rgba(154, 204, 182, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+/* 第一款专属：四角鎏金卷草角花（左上右下樱花粉珠，右上左下薄荷绿珠）+ 粉绿双色内护墙线 */
+body.style-s1 .card,
+body.style-s1 .top-header {
+  background-color: #fffcfd;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='46' height='46' viewBox='0 0 46 46' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 30C4 13 13 4 30 4M4 19c6 0 11-4 15-15M11 11c4 0 7 3 7 7s-3 6-6 4' fill='none' stroke='%23c59b5f' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='6.5' r='2.3' fill='%23df82a0'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='46' height='46' viewBox='0 0 46 46' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform='translate(46,0) scale(-1,1)'%3E%3Cpath d='M4 30C4 13 13 4 30 4M4 19c6 0 11-4 15-15M11 11c4 0 7 3 7 7s-3 6-6 4' fill='none' stroke='%23c59b5f' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='6.5' r='2.3' fill='%235ca68b'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='46' height='46' viewBox='0 0 46 46' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform='translate(0,46) scale(1,-1)'%3E%3Cpath d='M4 30C4 13 13 4 30 4M4 19c6 0 11-4 15-15M11 11c4 0 7 3 7 7s-3 6-6 4' fill='none' stroke='%23c59b5f' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='6.5' r='2.3' fill='%235ca68b'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='46' height='46' viewBox='0 0 46 46' xmlns='http://www.w3.org/2000/svg'%3E%3Cg transform='translate(46,46) scale(-1,-1)'%3E%3Cpath d='M4 30C4 13 13 4 30 4M4 19c6 0 11-4 15-15M11 11c4 0 7 3 7 7s-3 6-6 4' fill='none' stroke='%23c59b5f' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='6.5' cy='6.5' r='2.3' fill='%23df82a0'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--card-bg);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: top 4px left 4px, top 4px right 4px, bottom 4px left 4px, bottom 4px right 4px, center;
+  border: 1.5px solid #99cab5;
+  border-radius: 25px;
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.96),
+    0 0 0 5.5px rgba(232, 168, 189, 0.55),
+    0 12px 28px rgba(92, 58, 72, 0.1),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.88),
+    inset 0 0 0 6.5px rgba(199, 159, 103, 0.42);
+  margin-bottom: 20px;
+  padding: 19px 18px 17px;
+  position: relative;
+}
+
+/* 第一款专属：卡片顶部立体白刺绣扇贝蕾丝边（粉珠与绿珠交替镶嵌） */
+body.style-s1 .card::before,
+body.style-s1 .top-header::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: -10px;
+  height: 11px;
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='11' viewBox='0 0 48 11' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 11 A12 10.5 0 0 1 24 11 Z' fill='%23ffffff' stroke='%23d49ab0' stroke-width='1'/%3E%3Ccircle cx='12' cy='6.5' r='1.8' fill='%23ec9bb6'/%3E%3Cpath d='M24 11 A12 10.5 0 0 1 48 11 Z' fill='%23ffffff' stroke='%2389bfa6' stroke-width='1'/%3E%3Ccircle cx='36' cy='6.5' r='1.8' fill='%2388c4aa'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   STYLE ③ · 第三款：极繁可可摩卡波点活页螺旋手账拼贴风 (style-s3 · 保留好评精髓并升级)
+   ========================================================================== */
+body.style-s3 {
+  --text: #3d271f;
+  --text-muted: #7f655a;
+  --primary: #a45766;
+  --primary-deep: #70313e;
+  --primary-soft: #f6e7e3;
+  --secondary-mint: #578771;
+  --secondary-mint-soft: #e6f0ea;
+  --card-bg: #fffdf9;
+  --card-warm: #faf3ec;
+  --hero-bg: linear-gradient(135deg, #fbf0eb 0%, #fffefb 52%, #f4ebe1 100%);
+  --border: #dcc9bc;
+  --border-strong: #c5ad9c;
+  --slot-bg: linear-gradient(145deg, #f9f0e8, #fffefb);
+  --slot-empty: #ece0d6;
+  --cloud-1: #fdf8f3;
+  --cloud-2: #e8d7ca;
+  --seal-glow: rgba(168, 92, 106, 0.45);
+  --nav-bg: rgba(253, 247, 241, 0.97);
+
+  background-color: #785d52;
+  background-image:
+    radial-gradient(rgba(255, 245, 236, 0.36) 2px, transparent 2.2px),
+    radial-gradient(rgba(255, 245, 236, 0.24) 1.6px, transparent 1.8px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  background-attachment: fixed;
+}
+
+body.style-s3 .app-shell {
+  max-width: 736px;
+  margin: 14px auto 34px;
+  background-color: #fbf6ef;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='108' cy='12' r='54' fill='none' stroke='%23ffffff' stroke-width='7' stroke-dasharray='5 4'/%3E%3Ccircle cx='108' cy='12' r='44' fill='none' stroke='%23eadfd6' stroke-width='1.5' stroke-dasharray='3 3'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg width='36' height='46' viewBox='0 0 36 46' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='20' r='4.8' fill='%2359433a'/%3E%3Ccircle cx='24' cy='28' r='4.8' fill='%2359433a'/%3E%3Cpath d='M2 17 C10 13, 18 14, 25 20' stroke='%23d8cfc8' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M2 17 C10 13, 18 14, 25 20' stroke='%23ffffff' stroke-width='1.1' stroke-linecap='round' fill='none'/%3E%3Cpath d='M2 25 C10 21, 18 22, 25 28' stroke='%23bfb3aa' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M2 25 C10 21, 18 22, 25 28' stroke='%23f7f2ee' stroke-width='1' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(165, 135, 115, 0.18) 1px, transparent 1px);
+  background-repeat: no-repeat, repeat-y, repeat;
+  background-position: top 0 right 0, left 0 top 12px, 36px 0;
+  background-size: 120px 120px, 36px 46px, 16px 16px;
+  border-radius: 14px 26px 26px 14px;
+  padding: 20px 20px 36px 46px;
+  box-shadow:
+    6px 6px 0 rgba(244, 236, 226, 0.92),
+    12px 13px 0 rgba(232, 220, 208, 0.85),
+    0 24px 56px rgba(34, 18, 12, 0.4),
+    inset 0 0 0 2px rgba(196, 170, 150, 0.35);
+  position: relative;
+}
+
+body.style-s3 .card,
+body.style-s3 .top-header {
+  background: #fffefb;
+  border: 1px solid #dfd0c3;
+  border-radius: 6px 18px 8px 16px;
+  padding: 20px 17px 17px;
+  margin-bottom: 20px;
+  box-shadow:
+    3px 4px 0 #efe5dc,
+    0 10px 24px rgba(82, 54, 40, 0.1),
+    inset 0 0 0 4px #fffefb,
+    inset 0 0 0 5px rgba(188, 156, 134, 0.38);
+  position: relative;
+}
+
+body.style-s3 .card::before,
+body.style-s3 .top-header::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  width: 78px;
+  height: 20px;
+  transform: rotate(-3.5deg);
+  background-color: rgba(246, 225, 228, 0.84);
+  background-image:
+    radial-gradient(circle at 8px 10px, #ffffff 3px, transparent 3.4px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.65) 0 4px, transparent 4px 8px);
+  background-size: 16px 20px, 16px 20px;
+  border-left: 1.5px dotted rgba(180, 140, 130, 0.55);
+  border-right: 1.5px dotted rgba(180, 140, 130, 0.55);
+  box-shadow: 0 2px 5px rgba(80, 50, 38, 0.12);
+  pointer-events: none;
+  z-index: 3;
+}
+
+body.style-s3 .card::after,
+body.style-s3 .top-header::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  right: 16px;
+  width: 28px;
+  height: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg width='28' height='36' viewBox='0 0 28 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9 26V9a6 6 0 0 1 12 0v18a4.2 4.2 0 0 1-8.4 0V11a2.4 2.4 0 0 1 4.8 0v13' fill='none' stroke='%239aa0a6' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M9 26V9a6 6 0 0 1 12 0v18a4.2 4.2 0 0 1-8.4 0V11a2.4 2.4 0 0 1 4.8 0v13' fill='none' stroke='%23eef2f5' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: rotate(10deg);
+  pointer-events: none;
+  z-index: 3;
+}
+body.style-s3 .card:nth-of-type(even)::after {
+  top: -11px;
+  right: 18px;
+  width: 28px;
+  height: 36px;
+  transform: rotate(-7deg);
+  background-image: url("data:image/svg+xml,%3Csvg width='28' height='36' viewBox='0 0 28 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M9 26V9a6 6 0 0 1 12 0v18a4.2 4.2 0 0 1-8.4 0V11a2.4 2.4 0 0 1 4.8 0v13' fill='none' stroke='%23b5936b' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M9 26V9a6 6 0 0 1 12 0v18a4.2 4.2 0 0 1-8.4 0V11a2.4 2.4 0 0 1 4.8 0v13' fill='none' stroke='%23fbf3e4' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+body.style-s3 .sticker-tile img,
+body.style-s3 .petal-slot img,
+body.style-s3 .trio-dog-item img,
+body.style-s3 .companion-avatar {
+  filter:
+    drop-shadow(1.5px 0 0 #ffffff)
+    drop-shadow(-1.5px 0 0 #ffffff)
+    drop-shadow(0 1.5px 0 #ffffff)
+    drop-shadow(0 -1.5px 0 #ffffff)
+    drop-shadow(0 4px 7px rgba(72, 44, 30, 0.22));
+}
+
+/* ==========================================================================
+   STYLE ④ · 第四款专属高定设计：草莓芭蕾竖条蕾丝绘本风 (style-s4)
+   （还原好评立体竖条草莓缎带×镂空扇贝白蕾丝壁纸 + 芭蕾歌剧院垂幔 + 芭蕾绑带舞鞋弓形镜框卡 + 双层百褶芭蕾纱裙摆）
+   ========================================================================== */
+body.style-s4 {
+  --text: #4b1d2e;
+  --text-muted: #824f62;
+  --primary: #e06790;
+  --primary-deep: #ad375f;
+  --primary-soft: #ffe8f0;
+  --secondary-mint: #579a7d;
+  --secondary-mint-soft: #e4f4ed;
+  --card-bg: linear-gradient(180deg, rgba(255, 254, 252, 0.98) 0%, rgba(255, 246, 250, 0.98) 100%);
+  --card-warm: #fff3f7;
+  --hero-bg: linear-gradient(135deg, #ffe5ef 0%, #fffdf9 50%, #fcebf2 100%);
+  --border: #f0b2c7;
+  --border-strong: #e082a3;
+  --slot-bg: radial-gradient(circle at 38% 32%, #ffffff, #ffe3ed 72%, #f8bfd3 100%);
+  --slot-empty: #fbedf2;
+  --cloud-1: #fffdfd;
+  --cloud-2: #fbd2e1;
+  --seal-glow: rgba(224, 103, 144, 0.54);
+  --nav-bg: linear-gradient(180deg, rgba(255, 253, 253, 0.97) 0%, rgba(255, 236, 243, 0.98) 100%);
+
+  /* 全屏还原并精修：立体草莓牛奶真丝竖缎带 × 象牙白刺绣扇贝蕾丝竖条壁纸（织入芭蕾交叉丝带与珍珠暗纹） */
+  background-color: #f9d8e4;
+  background-image:
+    /* 图层1：竖向刺绣扇贝白蕾丝花边 + 草莓缎带上的迷你芭蕾交叉丝带与珍珠星点 */
+    url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3C!-- 左侧竖向白蕾丝扇贝边 --%3E%3Cpath d='M42 0 Q35 11 42 22 Q35 33 42 44 Q35 55 42 66 Q35 77 42 88' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cpath d='M44 0 V88' stroke='%23e596b2' stroke-width='0.9' stroke-dasharray='3 3'/%3E%3C!-- 右侧竖向白蕾丝扇贝边 --%3E%3Cpath d='M86 0 Q79 11 86 22 Q79 33 86 44 Q79 55 86 66 Q79 77 86 88' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Ccircle cx='39' cy='11' r='1.6' fill='%23ffffff'/%3E%3Ccircle cx='39' cy='33' r='1.6' fill='%23ffffff'/%3E%3Ccircle cx='39' cy='55' r='1.6' fill='%23ffffff'/%3E%3Ccircle cx='39' cy='77' r='1.6' fill='%23ffffff'/%3E%3C!-- 草莓竖条中央芭蕾交叉丝带暗纹 --%3E%3Cg stroke='%23ffffff' stroke-opacity='0.62' fill='none' stroke-width='1.15'%3E%3Cpath d='M13 18 C17 13, 25 13, 29 18 C25 22, 17 22, 13 18 Z'/%3E%3Cpath d='M21 18 L15 28 M21 18 L27 28'/%3E%3Ccircle cx='21' cy='18' r='1.8' fill='%23fff8fa'/%3E%3Ccircle cx='21' cy='62' r='2.2' fill='%23ffffff' fill-opacity='0.7' stroke='none'/%3E%3C/g%3E%3C!-- 奶油蕾丝竖条中央镂空花眼 --%3E%3Cg stroke='%23e7a4bc' stroke-opacity='0.42' fill='none' stroke-width='1'%3E%3Ccircle cx='65' cy='22' r='4.5'/%3E%3Ccircle cx='65' cy='22' r='1.5' fill='%23f4b8cd' fill-opacity='0.5'/%3E%3Ccircle cx='65' cy='66' r='4.5'/%3E%3Ccircle cx='65' cy='66' r='1.5' fill='%23f4b8cd' fill-opacity='0.5'/%3E%3C/g%3E%3C/svg%3E"),
+    /* 图层2：立体光泽感竖向宽条纹（44px 草莓丝缎带 × 44px 奶油镂空蕾丝带） */
+    repeating-linear-gradient(
+      90deg,
+      #f6c2d4 0px,
+      #fad2e0 18px,
+      #f3b8cd 38px,
+      #ffffff 38px,
+      #fffaf7 44px,
+      #fff7f3 64px,
+      #fff2f6 84px,
+      #ffffff 84px,
+      #f6c2d4 88px
+    );
+  background-size: 88px 88px, 88px 100%;
+  background-attachment: fixed;
+}
+
+/* 第四款专属舞台：绝不用封闭白盒子遮挡竖条纹！直接让竖条蕾丝透出来，仅在页面最顶端垂下「法式芭蕾歌剧院丝绒蝴蝶结珍珠帷幔」 */
+body.style-s4 .app-shell {
+  max-width: 736px;
+  margin: 0 auto 38px;
+  padding: 46px 14px 36px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  position: relative;
+}
+
+body.style-s4 .app-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  height: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='38' viewBox='0 0 120 38' xmlns='http://www.w3.org/2000/svg'%3E%3C!-- 芭蕾舞台粉色丝缎弧形垂幔 --%3E%3Cpath d='M0 0 H120 V14 Q90 32 60 15 Q30 32 0 14 Z' fill='%23f29cb9' stroke='%23ffffff' stroke-width='1.6'/%3E%3Cpath d='M0 0 H120 V8 Q90 23 60 9 Q30 23 0 8 Z' fill='%23f9bfd3'/%3E%3C!-- 垂坠珍珠吊穗 --%3E%3Cpath d='M0 15 Q30 35 60 17 Q90 35 120 15' fill='none' stroke='%23d6a76c' stroke-width='1.1' stroke-dasharray='2.5 2.5'/%3E%3Ccircle cx='30' cy='27' r='2.6' fill='%23ffffff' stroke='%23d46a8e' stroke-width='1'/%3E%3Ccircle cx='90' cy='27' r='2.6' fill='%23ffffff' stroke='%23d46a8e' stroke-width='1'/%3E%3C!-- 衔接处迷你芭蕾蝴蝶结 --%3E%3Cpath d='M60 15 C54 9, 49 12, 53 17 Z M60 15 C66 9, 71 12, 67 17 Z' fill='%23ffffff' stroke='%23c85a7f' stroke-width='1'/%3E%3Ccircle cx='60' cy='15' r='2.2' fill='%23ffe6ef' stroke='%23c79d61' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: top center;
+  filter: drop-shadow(0 4px 8px rgba(155, 52, 86, 0.2));
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 第四款专属卡片：芭蕾练功房拱顶镜框造型 + 左右两侧足尖鞋交叉绑带穿孔边 + 底部双层百褶芭蕾Tutu纱裙花边（与第一款四角雕花完全不同！） */
+body.style-s4 .card,
+body.style-s4 .top-header {
+  background-color: #fffdfd;
+  background-image:
+    /* 左侧芭蕾足尖鞋交叉粉缎绑带与金扣眼 */
+    url("data:image/svg+xml,%3Csvg width='20' height='52' viewBox='0 0 20 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 4 L15 26 L5 48 M15 4 L5 26 L15 48' fill='none' stroke='%23f3a6c0' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='5' cy='4' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3Ccircle cx='15' cy='4' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3Ccircle cx='5' cy='26' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3Ccircle cx='15' cy='26' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3C/svg%3E"),
+    /* 右侧芭蕾足尖鞋交叉粉缎绑带与金扣眼 */
+    url("data:image/svg+xml,%3Csvg width='20' height='52' viewBox='0 0 20 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 4 L15 26 L5 48 M15 4 L5 26 L15 48' fill='none' stroke='%23f3a6c0' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='5' cy='4' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3Ccircle cx='15' cy='4' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3Ccircle cx='5' cy='26' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3Ccircle cx='15' cy='26' r='2.1' fill='%23fff9fb' stroke='%23c99c62' stroke-width='1.1'/%3E%3C/svg%3E"),
+    var(--card-bg);
+  background-repeat: repeat-y, repeat-y, no-repeat;
+  background-position: left 5px top 22px, right 5px top 22px, center;
+  border: 2px solid #ef9ebb;
+  /* 标志性芭蕾圆拱顶镜框廓形 */
+  border-radius: 38px 38px 20px 20px;
+  padding: 27px 26px 24px;
+  margin-top: 16px;
+  margin-bottom: 28px;
+  box-shadow:
+    0 0 0 4px #ffffff,
+    0 0 0 5.5px rgba(236, 146, 178, 0.65),
+    0 12px 28px rgba(145, 42, 78, 0.16),
+    inset 0 2px 0 #ffffff,
+    inset 0 0 0 4px #fff7fa;
+  position: relative;
+}
+
+/* 第四款每张卡拱顶正中央：芭蕾足尖舞鞋交叉丝带 × 天鹅珍珠皇冠徽章 */
+body.style-s4 .card::before,
+body.style-s4 .top-header::before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg width='96' height='36' viewBox='0 0 96 36' xmlns='http://www.w3.org/2000/svg'%3E%3C!-- 两侧飘逸芭蕾长丝带 --%3E%3Cpath d='M48 18 C32 20, 18 28, 6 24 C16 32, 30 28, 44 22 Z' fill='%23f7b3ca' stroke='%23c6537b' stroke-width='0.9'/%3E%3Cpath d='M48 18 C64 20, 78 28, 90 24 C80 32, 66 28, 52 22 Z' fill='%23f7b3ca' stroke='%23c6537b' stroke-width='0.9'/%3E%3C!-- 立体双耳蝴蝶结 --%3E%3Cpath d='M48 17 C36 4, 20 7, 23 17 C25 25, 39 22, 48 17 Z' fill='%23ffe1ec' stroke='%23c6537b' stroke-width='1.15'/%3E%3Cpath d='M48 17 C60 4, 76 7, 73 17 C71 25, 57 22, 48 17 Z' fill='%23ffe1ec' stroke='%23c6537b' stroke-width='1.15'/%3E%3C!-- 一对迷你芭蕾足尖舞鞋吊坠 --%3E%3Cellipse cx='43' cy='27' rx='3.6' ry='6.2' transform='rotate(16 43 27)' fill='%23f49ab9' stroke='%23ab3c63' stroke-width='1'/%3E%3Cellipse cx='53' cy='27' rx='3.6' ry='6.2' transform='rotate(-16 53 27)' fill='%23f49ab9' stroke='%23ab3c63' stroke-width='1'/%3E%3C!-- 中央珍珠天鹅小冠冕 --%3E%3Cpath d='M41 13 L44 6 L48 11 L52 6 L55 13 Z' fill='%23fff6e5' stroke='%23c79d61' stroke-width='1.1'/%3E%3Ccircle cx='48' cy='16' r='4.2' fill='%23ffffff' stroke='%23c79d61' stroke-width='1.3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 3px 5px rgba(138, 38, 72, 0.22));
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* 第四款每张卡底摆：立体双层百褶芭蕾纱裙（Chiffon Ballet Tutu Ruffle）荷叶裙边 */
+body.style-s4 .card::after,
+body.style-s4 .top-header::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -14px;
+  height: 15px;
+  background-image: url("data:image/svg+xml,%3Csvg width='36' height='15' viewBox='0 0 36 15' xmlns='http://www.w3.org/2000/svg'%3E%3C!-- 下层粉纱百褶 --%3E%3Cpath d='M0 0 Q9 15 18 4 Q27 15 36 0 Z' fill='%23fbd4e2' stroke='%23e289a8' stroke-width='0.95'/%3E%3C!-- 上层纯白刺绣芭蕾薄纱裙边 --%3E%3Cpath d='M0 0 Q6 10 12 2 Q18 10 24 2 Q30 10 36 0 Z' fill='%23ffffff' stroke='%23e79ab5' stroke-width='0.95'/%3E%3Ccircle cx='6' cy='5' r='1.1' fill='%23eb8eae'/%3E%3Ccircle cx='18' cy='5' r='1.1' fill='%23eb8eae'/%3E%3Ccircle cx='30' cy='5' r='1.1' fill='%23eb8eae'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 3px 4px rgba(145, 42, 78, 0.14));
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 第四款内部小格：芭蕾舞裙丝缎压褶拱门小卡 + 芭蕾把杆粉金光泽 */
+body.style-s4 .boudoir-tile {
+  border-radius: 24px 24px 16px 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 232, 240, 0.28) 0 14px, rgba(255, 255, 255, 0.85) 14px 28px),
+    linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+  border: 1.5px solid #f2b4c9;
+  box-shadow:
+    inset 0 0 0 2.5px #ffffff,
+    0 5px 12px rgba(160, 52, 88, 0.08);
+}
+
+body.style-s4 .room-hero-banner {
+  border-radius: 34px 34px 22px 22px;
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 0 0 2px #eb98b5,
+    0 10px 24px rgba(145, 42, 78, 0.14),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.9);
+}
+
+/* 第四款按钮：芭蕾足尖粉缎立体浮雕光泽 */
+body.style-s4 .btn-primary {
+  background: linear-gradient(180deg, #ef85a9 0%, #d4527e 100%);
+  border: 1.5px solid #ffffff;
+  box-shadow:
+    0 3px 0 #9c2f55,
+    0 7px 15px rgba(155, 42, 80, 0.26),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+}
+body.style-s4 .btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1.5px 0 #9c2f55;
+}
+
+/* ==========================================================================
+   通用排版、顶部极繁切换台与各内页高级组件
+   ========================================================================== */
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top, 0px) 10px calc(114px + env(safe-area-inset-bottom, 0px));
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+/* iPhone iOS WebKit 独立桌面模式下避免 fixed 壁纸掉帧与超长拉伸，确保 60fps 丝滑滑动 */
+@supports (-webkit-touch-callout: none) {
+  body.style-s1,
+  body.style-s3,
+  body.style-s4 {
+    background-attachment: scroll;
+  }
+}
+@media (max-width: 540px) {
+  body { padding-left: 4px; padding-right: 4px; }
+  body.style-s1 .app-shell,
+  body.style-s4 .app-shell { padding-left: 12px; padding-right: 12px; margin-top: 8px; }
+  body.style-s3 .app-shell { padding-left: 38px; padding-right: 12px; margin-top: 8px; }
+}
+
+.top-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.greeting-block {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.companion-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--primary-soft));
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px #ffffff, 0 5px 14px rgba(110, 50, 70, 0.15);
+  object-fit: contain;
+  flex-shrink: 0;
+  padding: 5px;
+}
+
+.greeting-title {
+  font-family: var(--title-font);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+body.font-slender .greeting-title { font-weight: 300; letter-spacing: 0.18em; }
+body.font-glow .greeting-title { text-shadow: 0 0 12px rgba(232, 145, 175, 0.38); }
+
+.greeting-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-top: 3px;
+}
+
+/* 顶部三款极繁风格一键来回切换胶囊台 */
+.style-switcher-bar {
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.style-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.style-pill-btn {
+  border: 1.5px solid var(--border);
+  background: var(--card-warm);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 8px 6px;
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--title-font);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  box-shadow: inset 0 0 0 2px #ffffff;
+  transition: all 0.18s ease;
+}
+.style-pill-btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+.style-pill-btn.active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--gold-light), 0 6px 14px rgba(150, 48, 80, 0.24);
+}
+.style-pill-sub {
+  display: block;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-size: 10.5px;
+  opacity: 0.88;
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+}
+
+.top-aux-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.curfew-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary-soft), #ffffff);
+  color: var(--primary-deep);
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 0 0 1.5px #ffffff;
+  white-space: nowrap;
+}
+.curfew-pill.late {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-color: #e6be8a;
+}
+
+/* ==========================================================================
+   新增：各内页顶部专属「插画小狗陪伴主视觉沙龙横幅」(Room Hero Banner)
+   ========================================================================== */
+.room-hero-banner {
+  display: grid;
+  grid-template-columns: 1fr 148px;
+  gap: 14px;
+  align-items: center;
+  background: var(--hero-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 18px 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+    inset 0 0 0 4.5px rgba(199, 157, 97, 0.32),
+    0 8px 20px rgba(90, 45, 60, 0.08);
+}
+@media (max-width: 480px) {
+  .room-hero-banner {
+    grid-template-columns: 1fr 112px;
+    padding: 14px;
+  }
+}
+.hero-ribbon-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--gold);
+  color: var(--primary-deep);
+  font-family: var(--title-font);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 7px;
+}
+.hero-main-title {
+  font-family: var(--title-font);
+  font-size: 21px;
+  margin: 0 0 5px;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+}
+.hero-sub-copy {
+  font-size: 12.8px;
+  color: var(--text-muted);
+  margin: 0 0 11px;
+  line-height: 1.55;
+}
+.hero-art-cameo {
+  position: relative;
+  width: 138px;
+  height: 132px;
+  margin: 0 auto;
+  border-radius: 50% 50% 18px 18px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, rgba(255, 255, 255, 0.55) 68%, transparent 100%);
+  border: 1.5px dashed rgba(199, 157, 97, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 480px) {
+  .hero-art-cameo { width: 106px; height: 106px; }
+}
+.hero-dog-img {
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(85, 38, 54, 0.18));
+  z-index: 2;
+}
+@media (max-width: 480px) {
+  .hero-dog-img { width: 94px; height: 94px; }
+}
+.hero-prop-float {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  z-index: 3;
+  filter: drop-shadow(0 4px 8px rgba(80, 35, 50, 0.2));
+}
+
+/* ==========================================================================
+   新增：优雅分区丝带标签栏 (Sub-Zone Switcher Pills · 告别一页堆死七八个大框)
+   ========================================================================== */
+.subzone-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 7px 9px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 0 0 2px #ffffff, 0 4px 14px rgba(80, 45, 58, 0.06);
+}
+.subzone-pill {
+  flex: 1;
+  min-width: 112px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--title-font);
+  font-size: 13.5px;
+  letter-spacing: 0.07em;
+  padding: 8px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+}
+.subzone-pill:hover {
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+}
+.subzone-pill.active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--gold-light), 0 4px 12px rgba(150, 48, 80, 0.22);
+}
+.subzone-count {
+  display: inline-block;
+  font-family: -apple-system, sans-serif;
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  margin-left: 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.subzone-pill:not(.active) .subzone-count {
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+}
+
+/* ==========================================================================
+   新增：主页 2×2 极繁沙龙门牌宫格 & 双栏生活副卡
+   ========================================================================== */
+.home-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+@media (max-width: 500px) {
+  .home-pillar-grid { grid-template-columns: 1fr; }
+}
+.pillar-boutique-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  box-shadow:
+    inset 0 0 0 2.5px #ffffff,
+    inset 0 0 0 3.5px rgba(199, 157, 97, 0.26),
+    0 5px 14px rgba(90, 45, 60, 0.06);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.pillar-boutique-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 2.5px #ffffff, 0 8px 20px rgba(145, 52, 80, 0.13);
+}
+.pillar-boutique-card.done {
+  background: linear-gradient(145deg, #ffffff 0%, var(--mint-soft) 100%);
+  border-color: #8ac9b0;
+}
+.pillar-dog-thumb {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 7px rgba(70, 35, 45, 0.14));
+}
+
+.home-duo-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+}
+@media (max-width: 580px) {
+  .home-duo-grid { grid-template-columns: 1fr; }
+}
+.home-duo-grid .card { margin-bottom: 0; }
+
+/* 运动主课精致双列卡片网格 & 围度优雅小卡网格 */
+.workout-boutique-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 540px) {
+  .workout-boutique-grid { grid-template-columns: 1fr; }
+}
+.workout-card-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.workout-card-item:hover { border-color: var(--primary); transform: translateY(-1px); }
+.workout-card-item.done { background: linear-gradient(155deg, #ffffff, var(--mint-soft)); border-color: #88c8ae; }
+
+.measure-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .measure-cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.measure-mini-card {
+  background: linear-gradient(160deg, #ffffff, var(--card-warm));
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 11px 12px;
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+
+/* 卡片标题与繁复花纹分割线 */
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.card-title {
+  font-family: var(--title-font);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  margin: 0;
+  line-height: 1.38;
+}
+body.font-slender .card-title { letter-spacing: 0.14em; }
+
+.card-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+  line-height: 1.55;
+}
+
+.serif-num {
+  font-family: "Cormorant Garamond", Didot, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.sparkle { color: var(--gold); font-style: normal; font-size: 12px; margin: 0 4px; }
+
+/* 徽章、缎面珍珠按钮与输入框 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.badge-pink { background: var(--primary-soft); color: var(--primary-deep); }
+.badge-mint { background: var(--mint-soft); color: var(--mint); border-color: #a9dbc7; }
+.badge-amber { background: var(--amber-soft); color: var(--amber); }
+.badge-blue { background: var(--blue-soft); color: var(--blue); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+.badge-muted { background: rgba(150, 120, 130, 0.11); color: var(--text-muted); }
+
+.btn {
+  border: 1px solid var(--border-strong);
+  background: var(--card-warm);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: transform 0.12s ease, box-shadow 0.18s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.52; cursor: not-allowed; }
+.btn-sm { padding: 5px 11px; font-size: 12px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  font-family: var(--title-font);
+  letter-spacing: 0.09em;
+  box-shadow:
+    0 0 0 1.5px var(--border),
+    inset 0 1px 2px rgba(255, 255, 255, 0.82),
+    0 6px 15px rgba(165, 58, 92, 0.24);
+}
+.btn-mint {
+  background: linear-gradient(135deg, #52a988, #3b8d6e);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+.btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+  border-color: var(--border);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.input, .select {
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  border-radius: 13px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  outline: none;
+}
+.input:focus, .select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(214, 116, 147, 0.16);
+}
+
+/* ==========================================================================
+   主页：法式阳光玫瑰花窗与奥布松花毯陪伴舞台（告别空荡荡背景 · 1～3只伙伴真实体型同框）
+   ========================================================================== */
+.trio-stage {
+  background-color: #fbf3ee;
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 249, 0.14) 0%, rgba(255, 248, 244, 0.04) 58%, rgba(255, 246, 242, 0.22) 100%),
+    url("assets/style_lab/home_cozy_boudoir_stage.webp?v=13");
+  background-size: cover;
+  background-position: center 84%;
+  background-repeat: no-repeat;
+  border: 2px solid var(--gold-light);
+  border-radius: 24px;
+  padding: 12px 14px 12px;
+  min-height: 276px;
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 3.5px rgba(255, 255, 255, 0.9),
+    inset 0 0 0 5px rgba(200, 160, 108, 0.42),
+    0 10px 26px rgba(85, 42, 58, 0.12);
+}
+body.style-s3 .trio-stage {
+  border-radius: 14px;
+  border: 1.5px solid #d7c3b4;
+  box-shadow: 0 6px 18px rgba(80, 50, 35, 0.12), inset 0 0 0 5px rgba(255, 255, 255, 0.92);
+}
+.stage-top-decor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+.stage-whisper-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(205, 165, 118, 0.55);
+  box-shadow: 0 3px 10px rgba(80, 40, 52, 0.09);
+  font-size: 11.8px;
+  color: var(--text);
+  max-width: 100%;
+}
+.stage-keepsake-tray {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(205, 165, 118, 0.52);
+  box-shadow: 0 3px 10px rgba(80, 40, 52, 0.09);
+}
+.stage-keepsake-tray img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.stage-invite-buddy-btn {
+  border: 1px dashed var(--primary);
+  background: rgba(255, 243, 247, 0.92);
+  color: var(--primary-deep);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-family: var(--title-font);
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.stage-invite-buddy-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+.trio-dogs-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  min-height: 162px;
+  padding: 18px 0 4px;
+  z-index: 2;
+}
+.trio-dog-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: transform 0.22s ease;
+  cursor: pointer;
+}
+.trio-dog-item::after {
+  content: "";
+  width: 72%;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(110, 68, 56, 0.22) 0%, rgba(110, 68, 56, 0) 74%);
+  margin-top: -7px;
+  margin-bottom: 3px;
+  pointer-events: none;
+}
+.trio-dog-item:hover { transform: translateY(-5px); }
+.trio-dog-item.size-lg img { width: 138px; height: 138px; }
+.trio-dog-item.size-md img { width: 112px; height: 112px; }
+.trio-dog-item.size-sm img { width: 98px; height: 98px; }
+/* 只放 1 只小狗在花毯中央时，适当放大让它舒展饱满地坐在花毯中心，绝不显得渺小孤单 */
+.trio-dogs-row.is-solo .trio-dog-item.size-lg img { width: 152px; height: 152px; }
+.trio-dogs-row.is-solo .trio-dog-item.size-md img { width: 140px; height: 140px; }
+.trio-dogs-row.is-solo .trio-dog-item.size-sm img { width: 132px; height: 132px; }
+@media (max-width: 480px) {
+  .trio-stage { min-height: 244px; background-position: center 86%; padding: 10px; }
+  .trio-dogs-row.is-solo .trio-dog-item img { width: 118px !important; height: 118px !important; }
+}
+.trio-dog-item img {
+  object-fit: contain;
+  filter: drop-shadow(0 7px 13px rgba(72, 24, 38, 0.2));
+  z-index: 1;
+}
+.trio-dog-tag {
+  display: inline-block;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.94);
+  border: 1px solid var(--gold-light);
+  box-shadow: 0 2px 6px rgba(80, 40, 52, 0.1);
+  font-size: 11.8px;
+  font-family: var(--title-font);
+  color: var(--text);
+}
+
+.pull-handle-bar {
+  margin-top: 10px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px dashed var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--title-font);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: var(--primary-deep);
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 3px 10px rgba(80, 40, 55, 0.08);
+  transition: transform 0.16s ease;
+}
+.pull-handle-bar:hover { transform: translateY(1px); }
+
+.home-pulldown-drawer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--border);
+  animation: curtainDrop 0.28s ease-out;
+}
+@keyframes curtainDrop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.curtain-theater-box {
+  position: relative;
+  border-radius: 22px;
+  padding: 20px 14px 16px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.94), transparent 60%),
+    var(--hero-bg);
+  border: 1.5px solid var(--border);
+  box-shadow:
+    inset 0 0 0 4px #ffffff,
+    inset 0 0 0 5.5px rgba(199, 159, 103, 0.42),
+    0 8px 22px rgba(60, 40, 48, 0.08);
+  overflow: hidden;
+}
+.drape-stage {
+  position: relative;
+  width: 210px;
+  height: 112px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trio-dog-tag {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--gold-light);
+  margin-top: 4px;
+  color: var(--text);
+  box-shadow: 0 2px 5px rgba(80, 40, 55, 0.06);
+}
+
+/* ==========================================================================
+   贴纸册与奖励（五朵蕾丝花瓣圆章凹槽 + 主题画册 + 留空许愿架）
+   ========================================================================== */
+.petal-five-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+  margin: 14px 0 10px;
+}
+@media (max-width: 480px) {
+  .petal-five-row {
+    gap: 7px;
+  }
+}
+.petal-slot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+}
+.petal-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  /* 改为圆润宽敞的法式软垫方圆画框，彻底杜绝正圆50%切到贴纸四角！ */
+  border-radius: 22px;
+  background: var(--slot-bg);
+  border: 2px solid var(--border);
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 4.5px var(--gold-light),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9),
+    0 5px 12px rgba(110, 35, 58, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 12px;
+  overflow: visible;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.petal-slot.filled {
+  cursor: pointer;
+}
+.petal-slot.filled:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+@media (max-width: 480px) {
+  .petal-slot {
+    border-radius: 16px;
+    padding: 7px;
+  }
+}
+body.style-s3 .petal-slot {
+  border-radius: 16px;
+  border-style: dashed;
+}
+body.style-s4 .petal-slot {
+  border-radius: 24px 24px 18px 18px;
+  box-shadow:
+    0 0 0 3.5px #ffffff,
+    0 0 0 5px #f5b8cd,
+    0 5px 12px rgba(175, 55, 96, 0.14);
+}
+.petal-slot::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 1px dashed rgba(200, 160, 108, 0.5);
+  pointer-events: none;
+}
+.petal-slot.empty {
+  background: var(--slot-empty);
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 4px var(--border),
+    inset 0 3px 8px rgba(70, 22, 36, 0.08);
+}
+.petal-slot img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 3px 6px rgba(75, 32, 48, 0.14));
+}
+.petal-slot-caption {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.28;
+  width: 100%;
+  word-break: break-word;
+}
+.petal-slot-caption.muted {
+  font-weight: 400;
+  color: var(--text-muted);
+  opacity: 0.72;
+}
+
+.paw-crystal-seal {
+  position: relative;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--primary) 72%, var(--primary-deep) 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 22px var(--seal-glow), inset 0 2px 4px #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gentlePulse 2.5s infinite ease-in-out;
+}
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.paw-19-bar {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+}
+.paw-mini-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(175, 135, 148, 0.24);
+  border: 1px solid rgba(200, 162, 110, 0.45);
+}
+.paw-mini-dot.lit {
+  background: var(--primary);
+  box-shadow: 0 0 7px var(--seal-glow);
+}
+
+.series-album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 11px;
+}
+.series-album-card {
+  background: linear-gradient(160deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 19px;
+  padding: 12px 10px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2.5px #ffffff, 0 4px 12px rgba(90, 45, 60, 0.05);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.series-album-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+.series-album-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: 0 auto 7px;
+  display: block;
+}
+
+.wish-blank-frame {
+  border: 1.5px dashed var(--gold);
+  border-radius: 18px;
+  padding: 18px 14px;
+  text-align: center;
+  background: var(--card-warm);
+  margin-bottom: 10px;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+.wish-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--mint-soft), #ffffff);
+  border: 1.5px solid #96ccb6;
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+  margin-bottom: 8px;
+}
+
+/* 任务行、主粮碗、百格墙、洗头排期与图鉴 */
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.82);
+  margin-bottom: 8px;
+}
+.task-row.done {
+  background: linear-gradient(145deg, #ffffff 0%, var(--mint-soft) 100%);
+  border-color: rgba(82, 169, 136, 0.48);
+}
+.task-row.done .task-label { text-decoration: line-through; opacity: 0.72; }
+
+.check-circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1.8px solid var(--primary);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(150, 60, 90, 0.1);
+}
+.task-row.done .check-circle, .check-circle.checked {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.puppy-track {
+  background: var(--hero-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 13px 15px;
+  margin-top: 8px;
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+.track-bar-wrap { position: relative; height: 48px; display: flex; align-items: center; margin: 6px 0; }
+.track-line { position: absolute; left: 24px; right: 30px; height: 8px; border-radius: 99px; background: rgba(190, 145, 160, 0.24); }
+.track-line-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--gold)); transition: width 0.3s ease; }
+.track-dog { position: absolute; width: 46px; height: 46px; object-fit: contain; transform: translateX(-50%); transition: left 0.3s ease; z-index: 2; }
+.track-bowl { position: absolute; right: 0; width: 44px; height: 44px; object-fit: contain; z-index: 2; }
+
+.wall-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-top: 10px; }
+.wall-cell {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.wall-cell.lit {
+  background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  border-color: #ffffff;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(150, 48, 80, 0.22);
+}
+
+.hair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; margin-top: 10px; }
+.hair-day { border-radius: 14px; padding: 9px; border: 1px solid var(--border); font-size: 12px; background: #ffffff; }
+.hair-day.med { border-color: var(--primary); background: var(--primary-soft); }
+.hair-day.ha { border-color: #88bfa8; background: var(--mint-soft); }
+.hair-day.rest { opacity: 0.8; background: var(--card-warm); }
+
+.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 440px) { .sticker-grid { grid-template-columns: repeat(3, 1fr); } }
+.sticker-tile {
+  background: linear-gradient(160deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 10px 8px;
+  text-align: center;
+  position: relative;
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+.sticker-tile.locked { opacity: 0.42; filter: grayscale(0.85); }
+.sticker-tile img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.sticker-name { font-size: 12px; font-weight: 600; margin-top: 4px; line-height: 1.3; }
+.sticker-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+/* ==========================================================================
+   底部还原升级：悬浮雕花胶囊底座 × 六只高定插画小狗头像导航 (Puppy-Head Capsule Dock)
+   （大屏居中悬浮绝不拉成空旷白长条 · 还原你原版小狗头底部导航并升级法式高定光泽）
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  max-width: 716px;
+  margin: 0 auto;
+  z-index: 45;
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid #ffffff;
+  border-radius: 30px;
+  box-shadow:
+    0 0 0 1.5px var(--gold),
+    0 12px 32px rgba(72, 24, 42, 0.2),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.82);
+  padding: 6px 10px 5px;
+}
+/* 底部胶囊上沿精致白蕾丝小花边 */
+.bottom-nav::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: -8px;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='8' viewBox='0 0 20 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 8 A10 8 0 0 1 20 8 Z' fill='%23ffffff' stroke='%23d8b282' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.bottom-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  padding: 3px 2px 4px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-muted);
+  font-family: var(--title-font);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  position: relative;
+  transition: transform 0.18s ease;
+}
+.nav-btn:hover { transform: translateY(-2px); }
+
+.nav-medallion {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 240, 246, 0.45) 72%, transparent 100%);
+  border: 1.5px solid rgba(216, 178, 130, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.22s ease;
+}
+@media (max-width: 420px) {
+  .nav-medallion { width: 42px; height: 42px; }
+  .nav-btn { font-size: 11px; }
+}
+
+.nav-puppy-head {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transform: translateY(-1px) scale(1.04);
+  filter: drop-shadow(0 3px 5px rgba(70, 30, 45, 0.16));
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s ease;
+}
+@media (max-width: 420px) {
+  .nav-puppy-head { width: 40px; height: 40px; }
+}
+
+@keyframes puppyHeadPop {
+  0%   { transform: translateY(0) scale(0.92); }
+  55%  { transform: translateY(-8px) scale(1.28); }
+  100% { transform: translateY(-6px) scale(1.22); }
+}
+
+.nav-btn:hover .nav-puppy-head {
+  transform: translateY(-3px) scale(1.1);
+}
+
+.nav-btn.active {
+  color: var(--primary-deep);
+  font-weight: 600;
+}
+.nav-btn.active .nav-medallion {
+  transform: translateY(-5px) scale(1.12);
+  background: radial-gradient(circle at 42% 36%, #ffffff 0%, #ffe4ee 58%, var(--primary) 100%);
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 18px var(--seal-glow),
+    0 8px 18px rgba(175, 58, 95, 0.26);
+}
+.nav-btn.active .nav-puppy-head {
+  transform: translateY(-6px) scale(1.22);
+  animation: puppyHeadPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 5px 9px rgba(120, 35, 62, 0.26));
+}
+.nav-btn.active .nav-label-pill {
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+  padding: 1px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+
+/* 方案 C 选定实装：紧贴小狗圆圈右上内缘的「鎏金粉贝母小肉垫」珠宝角标 */
+@keyframes navCharmBreathe {
+  0%, 100% { transform: scale(1) rotate(3deg); }
+  50%      { transform: scale(1.07) rotate(7deg); }
+}
+
+.nav-paw-cameo {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  width: 26px;
+  height: 26px;
+  display: inline-block;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(105, 58, 28, 0.28));
+  animation: navCharmBreathe 3s ease-in-out infinite;
+}
+@media (max-width: 420px) {
+  .nav-paw-cameo {
+    width: 23px;
+    height: 23px;
+    top: -4px;
+    right: -5px;
+  }
+}
+
+.nav-paw-cameo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-paw-num {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-family: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #8f5c26;
+  text-shadow:
+    0 0.6px 0 #ffffff,
+    0 -0.6px 0 #fffdf9,
+    0.6px 0 0 #ffffff,
+    -0.6px 0 0 #ffffff;
+}
+.nav-paw-num.is-double {
+  font-size: 9.8px;
+  letter-spacing: -0.04em;
+}
+
+/* 弹窗、呼吸球与提示 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(45, 16, 26, 0.52);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-card {
+  background: #fffcfd;
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+  border-radius: 26px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 22px 20px;
+  box-shadow:
+    0 0 0 4px #ffffff,
+    0 22px 54px rgba(45, 10, 22, 0.28),
+    inset 0 0 0 4px var(--primary-soft);
+}
+
+.breath-circle {
+  width: 132px;
+  height: 132px;
+  margin: 14px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe6ee 0%, var(--primary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.8), 0 8px 22px rgba(170, 60, 95, 0.25);
+  transition: transform 3s ease-in-out;
+}
+.breath-circle.inhale { transform: scale(1.24); transition-duration: 3s; }
+.breath-circle.exhale { transform: scale(0.84); transition-duration: 5s; }
+
+.toast-float {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: var(--primary-deep);
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 28px rgba(60, 14, 28, 0.26);
+  max-width: 92vw;
+  text-align: center;
+}
+
+.progress-bar { height: 9px; border-radius: 99px; background: rgba(185, 140, 155, 0.22); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--gold)); transition: width 0.25s ease; }
+
+/* ==========================================================================
+   新增：陪伴小狗一步步往前走的动态进度条 (Walking Companion Puppy Progress Bar)
+   （切换哪只陪伴小狗，全站进度条上的散步小狗就实时换成哪只！）
+   ========================================================================== */
+@keyframes puppyWalkBob {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(-1.5deg); }
+  50%      { transform: translateX(-50%) translateY(-3.5px) rotate(2deg); }
+}
+
+.puppy-walk-wrap {
+  position: relative;
+  padding-top: 29px;
+  padding-bottom: 3px;
+  width: 100%;
+}
+
+.puppy-walk-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(190, 145, 160, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 3px rgba(90, 40, 58, 0.12);
+  overflow: hidden;
+}
+
+.puppy-walk-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-image:
+    radial-gradient(circle at 8px 6px, rgba(255, 255, 255, 0.55) 1.6px, transparent 2px),
+    linear-gradient(90deg, var(--primary) 0%, #eba2bc 58%, var(--gold) 100%);
+  background-size: 16px 12px, 100% 100%;
+  transition: width 0.38s cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+.puppy-walker-dog {
+  position: absolute;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  transform: translateX(-50%);
+  animation: puppyWalkBob 2.2s ease-in-out infinite;
+  filter:
+    drop-shadow(0 2px 4px rgba(85, 32, 52, 0.24))
+    drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+  transition: left 0.42s cubic-bezier(0.34, 1.25, 0.64, 1);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.puppy-walk-goal {
+  position: absolute;
+  right: -2px;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fffdf7, #f5dfb9);
+  border: 1.4px solid var(--gold);
+  color: var(--gold-deep);
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(120, 80, 30, 0.18);
+  z-index: 2;
+  pointer-events: none;
+}
+.puppy-walk-wrap.compact {
+  padding-top: 23px;
+  padding-bottom: 2px;
+}
+.puppy-walk-wrap.compact .puppy-walk-track {
+  height: 10px;
+}
+.puppy-walk-wrap.compact .puppy-walker-dog {
+  width: 31px;
+  height: 31px;
+}
+.puppy-walk-wrap.compact .puppy-walk-goal {
+  top: 9px;
+  width: 18px;
+  height: 18px;
+  font-size: 9.5px;
+}
+.puppy-walk-track.debt-track {
+  background: rgba(216, 122, 148, 0.2);
+}
+.puppy-walk-fill.tone-debt {
+  background-image:
+    radial-gradient(circle at 8px 6px, rgba(255, 255, 255, 0.52) 1.5px, transparent 2px),
+    linear-gradient(90deg, #6cc09f 0%, #469678 65%, #c9a15e 100%);
+}
+.puppy-walk-fill.tone-invest {
+  background-image:
+    radial-gradient(circle at 8px 6px, rgba(255, 255, 255, 0.52) 1.5px, transparent 2px),
+    linear-gradient(90deg, #dfb474 0%, #c18d45 100%);
+}
+.puppy-walk-fill.tone-earn {
+  background-image:
+    radial-gradient(circle at 8px 6px, rgba(255, 255, 255, 0.52) 1.5px, transparent 2px),
+    linear-gradient(90deg, #74bfa1 0%, #469678 100%);
+}
+.puppy-walk-fill.tone-salary {
+  background-image:
+    radial-gradient(circle at 8px 6px, rgba(255, 255, 255, 0.52) 1.5px, transparent 2px),
+    linear-gradient(90deg, #e59ab3 0%, #d4a66a 100%);
+}
+
+.puppy-walk-goal.reached {
+  background: linear-gradient(135deg, var(--primary), var(--gold));
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 10px var(--seal-glow);
+}
+
+/* ==========================================================================
+   新增：二级隐私保护「蜕变对比记录」小锁扣按钮 & 二级私密对比相册 (100%主页面零照片外露)
+   ========================================================================== */
+.btn-priv-photo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--gold);
+  background: linear-gradient(135deg, #fffdf9 0%, var(--card-warm) 100%);
+  color: var(--text-muted);
+  font-size: 11.2px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1.5px #ffffff;
+  transition: all 0.16s ease;
+}
+.btn-priv-photo:hover {
+  border-style: solid;
+  border-color: var(--primary);
+  color: var(--primary-deep);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+.btn-priv-photo.has-records {
+  border-style: solid;
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #fff9ec 0%, var(--primary-soft) 100%);
+  color: var(--primary-deep);
+  font-weight: 600;
+}
+.priv-lock-ico {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+.priv-vault-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(255, 252, 246, 0.96), var(--card-warm));
+  border: 1.5px dashed var(--gold);
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.priv-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+@media (max-width: 480px) {
+  .priv-compare-grid { gap: 8px; }
+}
+
+.priv-compare-box {
+  background: linear-gradient(180deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 9px;
+  box-shadow: inset 0 0 0 2px #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.priv-photo-stage {
+  width: 100%;
+  aspect-ratio: 3 / 3.8;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #f7f1f3;
+  border: 1px solid rgba(199, 157, 97, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.priv-photo-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+.priv-photo-stage.fit-contain img {
+  object-fit: contain;
+  background: #221a1e;
+}
+
+.priv-day-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.priv-day-card {
+  flex: 0 0 112px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 7px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(80, 35, 50, 0.06);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.priv-day-card:hover,
+.priv-day-card.active-sel {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.priv-day-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   重塑：法式水晶玫瑰玻璃花房 · 真实体型互动三连全景画卷 (3-Wing Native Panorama)
+   （告别黑影与贴纸拼贴！底层暖奶油复古淡彩手稿 × 顶层全彩阳光原画羽化点亮）
+   ========================================================================== */
+.glasshouse-grand-box {
+  background: linear-gradient(165deg, #fffDFB 0%, var(--card-warm) 100%);
+  border: 2px solid var(--gold-light);
+  border-radius: 24px;
+  padding: 14px 14px 15px;
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    0 10px 26px rgba(78, 36, 52, 0.11);
+}
+
+.gh-wing-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0 8px;
+}
+.gh-wing-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gh-wing-pill {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.8px;
+  font-family: var(--title-font);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.gh-wing-pill.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--gold-light), 0 4px 10px rgba(160, 50, 82, 0.2);
+}
+
+.gh-scroll-viewport {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 20px;
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    0 0 0 1.8px var(--gold),
+    0 12px 26px rgba(90, 46, 62, 0.16);
+  background: #fdf8f3;
+  margin: 6px 0 11px;
+}
+.gh-scroll-viewport.panorama-overview {
+  scroll-snap-type: none;
+}
+.gh-scroll-viewport::-webkit-scrollbar {
+  height: 7px;
+}
+.gh-scroll-viewport::-webkit-scrollbar-track {
+  background: #f9efe9;
+}
+.gh-scroll-viewport::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  border-radius: 99px;
+}
+
+.gh-wing-panel {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 16 / 9;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #fdf8f3;
+}
+.gh-scroll-viewport.panorama-overview .gh-wing-panel {
+  flex: 0 0 33.3333%;
+}
+/* 三幅画之间彻底取消任何竖向分割线，让长卷轴无缝一体相连 */
+.gh-wing-panel + .gh-wing-panel {
+  border-left: none;
+}
+
+/* 底层：永远明亮干净的法式奶油复古淡彩素描手稿底画（彻底告别压抑灰黑影！） */
+.gh-sketch-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 顶层：原生长卷全彩水彩层（按已解锁小狗区域羽化晕染点亮，全满30只时整幅全彩绽放） */
+.gh-color-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* 透明互动热点圈：悬停显示这只小狗在花房里干嘛，点击直接换上陪伴！ */
+.gh-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 5;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.gh-hotspot.lit:hover {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 0 16px rgba(255, 224, 155, 0.85);
+}
+.gh-hotspot.lit.in-trio::after {
+  content: "★";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(80, 25, 45, 0.28);
+}
+.gh-hotspot-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  background: rgba(255, 252, 250, 0.94);
+  color: var(--primary-deep);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(70, 30, 45, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.gh-hotspot:hover .gh-hotspot-tag,
+.gh-hotspot.in-trio .gh-hotspot-tag {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   还原升级：横向左右丝滑滑动贴纸画册轨道 + 框内沙龙双栏/三格精致卡片排布
+   ========================================================================== */
+.h-rail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.h-rail-arrows {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.h-arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--primary-deep);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(90, 40, 55, 0.08);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.h-arrow-btn:hover {
+  background: var(--primary-soft);
+  transform: scale(1.06);
+}
+
+.h-scroll-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 4px 12px;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.h-scroll-rail::-webkit-scrollbar {
+  height: 6px;
+}
+.h-scroll-rail::-webkit-scrollbar-track {
+  background: rgba(190, 150, 165, 0.14);
+  border-radius: 99px;
+}
+.h-scroll-rail::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--border), var(--gold-light));
+  border-radius: 99px;
+}
+
+/* 横向精装竖版主题小画册卡片（还原你原版贴纸设计书架） */
+.h-album-book {
+  flex: 0 0 134px;
+  scroll-snap-align: start;
+  background: linear-gradient(165deg, #ffffff 0%, var(--card-warm) 65%, var(--primary-soft) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 10px 11px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    0 0 0 2px #ffffff,
+    3px 4px 0 rgba(205, 165, 145, 0.28),
+    0 6px 14px rgba(90, 40, 55, 0.08);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.h-album-book:hover, .h-album-book.selected {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+.h-album-book.selected {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 3.5px var(--primary),
+    0 10px 20px rgba(165, 58, 92, 0.18);
+}
+.h-album-cover-frame {
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 8px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 40% 35%, #ffffff 0%, rgba(255,255,255,0.65) 100%);
+  border: 1px dashed rgba(199, 157, 97, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+.h-album-cover-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 横向剧场大贴纸与陪伴小狗椭圆浮雕画框卡（还原「本周成长旅程」椭圆形花边槽） */
+.h-cameo-card {
+  flex: 0 0 138px;
+  scroll-snap-align: start;
+  background: linear-gradient(170deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 26px;
+  padding: 12px 10px 10px;
+  text-align: center;
+  position: relative;
+  box-shadow:
+    inset 0 0 0 2.5px #ffffff,
+    inset 0 0 0 3.5px rgba(199, 157, 97, 0.3),
+    0 5px 14px rgba(90, 40, 55, 0.07);
+  transition: transform 0.18s ease;
+}
+.h-cameo-card:hover { transform: translateY(-3px); }
+.h-cameo-card.locked {
+  opacity: 0.52;
+  filter: grayscale(0.82);
+  background: var(--slot-empty);
+}
+.h-cameo-card img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+/* 框框内部沙龙双栏与三格精致宫格（彻底告别单调空旷长横条！） */
+.bento-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+}
+@media (max-width: 520px) {
+  .bento-2col { grid-template-columns: 1fr; }
+}
+.bento-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .bento-3col { grid-template-columns: 1fr; }
+}
+
+.boudoir-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  box-shadow:
+    inset 0 0 0 2.5px #ffffff,
+    inset 0 0 0 3.5px rgba(199, 157, 97, 0.22),
+    0 4px 12px rgba(90, 45, 60, 0.05);
+  position: relative;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.boudoir-tile:hover {
+  border-color: var(--primary);
+  transform: translateY(-1.5px);
+}
+.boudoir-tile.done {
+  background: linear-gradient(155deg, #ffffff 0%, var(--mint-soft) 100%);
+  border-color: #88c8ae;
+}
+.boudoir-tile.done .task-label {
+  text-decoration: line-through;
+  opacity: 0.76;
+}
+.boudoir-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.boudoir-art {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 7px rgba(80, 35, 50, 0.14));
+}
+.boudoir-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(199, 157, 97, 0.34);
+}
+
+.num-cameo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-soft), #ffffff);
+  border: 1px solid var(--gold);
+  color: var(--primary-deep);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* 贴纸抽卡主舞台（还原你原版「今日贴纸」云端伴宠+大数字+光泽圆胶囊） */
+.today-draw-stage {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: var(--hero-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4.5px rgba(199, 157, 97, 0.3);
+}
+@media (max-width: 480px) {
+  .today-draw-stage { grid-template-columns: 1fr; text-align: center; }
+}
+
+/* ==========================================================================
+   新增：主页私密金钱与账本舱（四根核心资金条 · 分平台还款消减 · 店铺回本线 · 每日去向三秒快记）
+   ========================================================================== */
+.money-home-card {
+  margin-top: 14px;
+  background: linear-gradient(155deg, #fffdfa 0%, var(--card-warm) 56%, rgba(232, 246, 239, 0.52) 100%);
+  border: 1.5px solid var(--gold-light);
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    0 8px 22px rgba(85, 42, 58, 0.08);
+}
+.money-mini-bars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .money-mini-bars { grid-template-columns: 1fr; }
+}
+.money-mini-pill {
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+.money-bar-track {
+  position: relative;
+  width: 100%;
+  height: 13px;
+  border-radius: 999px;
+  background: rgba(188, 152, 162, 0.18);
+  border: 1.5px solid #ffffff;
+  box-shadow: inset 0 1px 3px rgba(78, 36, 50, 0.12);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.money-bar-track.lg {
+  height: 17px;
+  margin-top: 8px;
+}
+.money-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.36s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+/* 1. 还账进度条：温润青瓷薄荷金（随还账从 0% 一截截填满至 100% 上岸，底槽淡玫瑰色代表待还余量） */
+.money-bar-track.debt-track {
+  background: rgba(216, 122, 148, 0.2);
+}
+.money-bar-fill.debt {
+  background: linear-gradient(90deg, #6cc09f 0%, #469678 65%, #c9a15e 100%);
+}
+
+/* 点击总长条展开底下 4 根平台长条的手风琴交互 */
+.debt-master-longbar {
+  padding: 13px 15px;
+  border-radius: 19px;
+  background: linear-gradient(155deg, #ffffff 0%, var(--hero-bg) 100%);
+  border: 1.5px solid var(--gold-light);
+  box-shadow: inset 0 0 0 2.5px #ffffff, 0 5px 14px rgba(85, 40, 55, 0.07);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  user-select: none;
+}
+.debt-master-longbar:hover {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 2.5px #ffffff, 0 7px 18px rgba(145, 52, 80, 0.12);
+}
+.debt-sub-longbars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+  padding: 11px 12px 11px 15px;
+  border-radius: 18px;
+  background: rgba(255, 252, 250, 0.92);
+  border: 1.5px dashed var(--border-strong);
+  border-left: 3.5px solid var(--gold);
+  animation: curtainDrop 0.22s ease-out;
+}
+.debt-sub-bar-row {
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: linear-gradient(160deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+.debt-sub-bar-row.cleared {
+  background: linear-gradient(160deg, #ffffff 0%, var(--mint-soft) 100%);
+  border-color: #88c8ae;
+}
+.money-home-longbars {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+}
+/* 2. 店铺成本投资条：香槟琥珀金 */
+.money-bar-fill.invest {
+  background: linear-gradient(90deg, #dfb474 0%, #c18d45 100%);
+}
+/* 3. 自己赚钱条（店铺/副业）：翡翠青瓷薄荷绿 */
+.money-bar-fill.earn {
+  background: linear-gradient(90deg, #74bfa1 0%, #469678 100%);
+}
+/* 4. 工资底盘条：温柔樱花鎏金色 */
+.money-bar-fill.salary {
+  background: linear-gradient(90deg, #e59ab3 0%, #d4a66a 100%);
+}
+
+.money-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+@media (max-width: 540px) {
+  .money-summary-grid { grid-template-columns: 1fr; }
+}
+.money-stat-box {
+  padding: 12px 13px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+.money-stat-num {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+
+.breakeven-ribbon {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(230, 246, 238, 0.85) 0%, #ffffff 55%, rgba(254, 243, 226, 0.85) 100%);
+  border: 1.5px dashed var(--gold);
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+
+.debt-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 11px;
+  margin-top: 12px;
+}
+@media (max-width: 540px) {
+  .debt-platform-grid { grid-template-columns: 1fr; }
+}
+.debt-platform-card {
+  padding: 13px 14px;
+  border-radius: 19px;
+  background: linear-gradient(160deg, #ffffff 0%, var(--card-warm) 100%);
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 0 0 2.5px #ffffff, 0 4px 10px rgba(85, 40, 55, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 9px;
+}
+.debt-platform-card.cleared {
+  background: linear-gradient(160deg, #ffffff 0%, var(--mint-soft) 100%);
+  border-color: #88c8ae;
+}
+
+.cat-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 10px;
+}
+.cat-chip {
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.cat-chip.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--gold-light), 0 3px 9px rgba(155, 50, 82, 0.2);
+}
+
+.spend-stack-bar {
+  display: flex;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(190, 150, 162, 0.16);
+  border: 1.5px solid #ffffff;
+  box-shadow: inset 0 1px 3px rgba(80, 38, 52, 0.1);
+  margin: 8px 0;
+}
+.spend-seg-0 { background: #e38ca6; }
+.spend-seg-1 { background: #d6a563; }
+.spend-seg-2 { background: #6eb89c; }
+.spend-seg-3 { background: #9f8ec9; }
+.spend-seg-4 { background: #c59582; }
+
+.ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+  font-size: 12.8px;
+}
