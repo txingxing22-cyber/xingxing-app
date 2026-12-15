@@ -10,7 +10,7 @@
   const LARGE_DOGS = new Set(["dog_01", "dog_06", "dog_10", "dog_12", "dog_16", "dog_19", "dog_29"]);
   const MEDIUM_DOGS = new Set(["dog_02", "dog_05", "dog_08", "dog_09", "dog_11", "dog_15", "dog_24", "dog_25", "dog_27", "dog_28"]);
 
-  const ASSET_VER = "v=24";
+  const ASSET_VER = "v=25";
   function verUrl(p) {
     if (!p) return "assets/icon-192.png";
     return p.includes("?") ? p : `${p}?${ASSET_VER}`;
@@ -976,6 +976,8 @@
     state.activeTab = tabId;
     saveState();
     renderAll();
+    const shell = document.querySelector(".app-shell");
+    if (shell) shell.scrollTo({ top: 0, behavior: "smooth" });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -4774,7 +4776,7 @@
   if ("caches" in window && location.protocol.startsWith("http")) {
     setTimeout(async () => {
       try {
-        const cache = await caches.open("xingxing-pretty-v24");
+        const cache = await caches.open("xingxing-pretty-v25");
         const priorityDogs = [
           "assets/stickers_couture/companions/COMP-03.webp",
           "assets/stickers_couture/companions/COMP-07.webp",

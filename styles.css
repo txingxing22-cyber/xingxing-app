@@ -453,15 +453,27 @@ body {
    iPhone 16 Pro Max (430-440×932-956) & 全系 iPhone 满屏无外框原生适配
    ========================================================================== */
 @media (max-width: 600px) {
+  html,
   body {
+    height: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
     padding: 0 !important;
   }
-  /* 手机端彻底取消外层画册套娃大边框，让手机屏幕本身就是满幅画布 */
+  /* 手机端改为独立内部滚动容器：上下怎么滑都不会触发浏览器顶底栏伸缩，底部小狗导航栏 100% 焊死纹丝不动！ */
   body.style-s1 .app-shell,
   body.style-s3 .app-shell,
   body.style-s4 .app-shell {
     max-width: 100% !important;
     width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
     margin: 0 !important;
     border: none !important;
     border-radius: 0 !important;
@@ -470,7 +482,7 @@ body {
     -webkit-backdrop-filter: none !important;
     background: transparent !important;
     /* Safari 浏览器内预览时本身已在灵动岛下方，顶部仅留 10px 呼吸感；底部留足贴底导航安全高度 */
-    padding: 10px 12px calc(96px + env(safe-area-inset-bottom, 0px)) 12px !important;
+    padding: 10px 12px calc(104px + env(safe-area-inset-bottom, 0px)) 12px !important;
   }
   /* 第四款芭蕾顶幔在手机上贴顶纤巧展示，绝不顶出大片粉白空洞 */
   body.style-s4 .app-shell {
@@ -1572,6 +1584,10 @@ body.style-s4 .petal-slot {
       0 -1.5px 0 var(--gold),
       0 -8px 24px rgba(72, 24, 42, 0.14);
     padding: 6px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+    touch-action: manipulation;
   }
   /* 向下延伸 150px 同色底裙，确保即便在 iOS 26 Safari 悬浮胶囊地址栏预览时，导航下方也绝不透出滚动正文 */
   .bottom-nav::after {
